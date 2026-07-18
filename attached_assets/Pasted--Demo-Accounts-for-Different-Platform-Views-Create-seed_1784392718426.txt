@@ -1,0 +1,200 @@
+# Demo Accounts for Different Platform Views
+
+Create seeded users so the judges can easily test every permission level without creating accounts manually.
+
+## Administrator
+
+Name: System Administrator
+
+Email: [admin@agentguard.com](mailto:admin@agentguard.com)
+
+Password: Admin@123
+
+Role: ADMIN
+
+Department: IT
+
+Permissions:
+
+* Full access
+* Manage users
+* Manage agents
+* Manage policies
+* View all dashboards
+* View audit logs
+* Create and delete resources
+* Configure platform
+
+Redirect after login:
+
+/dashboard/admin
+
+---
+
+## Security Analyst
+
+Name: Security Analyst
+
+Email: [security@agentguard.com](mailto:security@agentguard.com)
+
+Password: Security@123
+
+Role: SECURITY_ANALYST
+
+Department: Security
+
+Permissions:
+
+* View all agents
+* Create/Edit security policies
+* View audit logs
+* Approve blocked executions
+* Suspend agents
+* View security dashboard
+
+Cannot manage users.
+
+Redirect:
+
+/dashboard/security
+
+---
+
+## Business Owner
+
+Name: Business Owner
+
+Email: [business@agentguard.com](mailto:business@agentguard.com)
+
+Password: Business@123
+
+Role: BUSINESS_OWNER
+
+Department: Finance
+
+Permissions:
+
+* View only department agents
+* View execution history
+* View costs
+* View KPIs
+* Approve department executions
+
+Cannot edit security policies.
+
+Redirect:
+
+/dashboard/business
+
+---
+
+## Operator
+
+Name: Operations User
+
+Email: [operator@agentguard.com](mailto:operator@agentguard.com)
+
+Password: Operator@123
+
+Role: OPERATOR
+
+Department: Operations
+
+Permissions:
+
+* Execute AI agents
+* View own executions
+* Consult execution history
+* Read dashboards
+
+Cannot manage agents.
+
+Redirect:
+
+/dashboard/operator
+
+---
+
+## Viewer
+
+Name: Executive Viewer
+
+Email: [viewer@agentguard.com](mailto:viewer@agentguard.com)
+
+Password: Viewer@123
+
+Role: VIEWER
+
+Department: Executive
+
+Permissions:
+
+* Read-only access
+* Dashboards
+* KPIs
+* Audit summaries
+* Cost reports
+
+Cannot execute agents.
+
+Redirect:
+
+/dashboard/viewer
+
+---
+
+# Authentication Rules
+
+Use JWT authentication.
+
+After successful login:
+
+* Generate Access Token
+* Generate Refresh Token
+* Return user profile
+* Return role
+* Return allowed permissions
+* Return dashboard route
+
+Example Response
+
+{
+"accessToken": "...",
+"refreshToken": "...",
+"user": {
+"id": "...",
+"name": "System Administrator",
+"email": "[admin@agentguard.com](mailto:admin@agentguard.com)",
+"role": "ADMIN",
+"department": "IT"
+},
+"permissions": [
+"manage_users",
+"manage_agents",
+"manage_policies",
+"view_audit_logs"
+],
+"redirect": "/dashboard/admin"
+}
+
+---
+
+# Authorization Tests
+
+Create automated tests verifying:
+
+✓ ADMIN can access every endpoint.
+
+✓ SECURITY_ANALYST cannot manage users.
+
+✓ BUSINESS_OWNER cannot edit security policies.
+
+✓ OPERATOR cannot create agents.
+
+✓ VIEWER cannot execute agents.
+
+✓ Unauthenticated users receive HTTP 401.
+
+✓ Users without permission receive HTTP 403.
+
+The API should already be ready for frontend integration, allowing the interface to render different dashboards based on the authenticated user's role.
