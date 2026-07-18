@@ -1,14 +1,21 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Users, ActivitySquare, TerminalSquare } from "lucide-react";
+import { LayoutDashboard, Users, ActivitySquare, TerminalSquare, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { logout, useSession } from "@/lib/session";
 
 interface ShellProps {
   children: React.ReactNode;
 }
 
 export function Shell({ children }: ShellProps) {
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
+  const session = useSession();
+
+  const handleLogout = () => {
+    logout();
+    navigate("/landing");
+  };
 
   const navItems = [
     { href: "/", label: "Visão Geral", icon: LayoutDashboard },
@@ -52,13 +59,22 @@ export function Shell({ children }: ShellProps) {
         
         <div className="p-4 mt-auto border-t border-border">
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-full bg-secondary flex items-center justify-center font-bold text-xs">
-              OP
+            <div className="h-8 w-8 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center font-bold text-xs shrink-0">
+              {(session?.email?.[0] ?? "O").toUpperCase()}
             </div>
-            <div className="flex flex-col">
-              <span className="text-sm font-medium leading-none">Operador 01</span>
-              <span className="text-xs text-muted-foreground">Sistema Ativo</span>
+            <div className="flex flex-col min-w-0 flex-1">
+              <span className="text-sm font-medium leading-none truncate">
+                {session?.email || "Operador"}
+              </span>
+              <span className="text-xs text-muted-foreground">Sessão Ativa</span>
             </div>
+            <button
+              onClick={handleLogout}
+              title="Sair"
+              className="p-2 rounded-md text-muted-foreground hover:text-destructive-foreground hover:bg-destructive/20 transition-colors shrink-0"
+            >
+              <LogOut size={16} />
+            </button>
           </div>
         </div>
       </aside>

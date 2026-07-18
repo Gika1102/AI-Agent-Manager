@@ -208,7 +208,7 @@ export function Runs() {
                             <Button
                               size="sm"
                               variant="outline"
-                              className="h-7 gap-1 text-emerald-600 hover:text-emerald-700"
+                              className="h-7 gap-1 text-primary hover:text-primary"
                               disabled={isBusy}
                               onClick={() => handleApprove(exec.id)}
                             >

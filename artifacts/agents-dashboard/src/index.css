@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Geist:wght@400;500;600&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -42,8 +42,9 @@
   --color-warning: hsl(var(--warning));
   --color-warning-foreground: hsl(var(--warning-foreground));
 
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'Spline Sans Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Hanken Grotesk', sans-serif;
+  --font-mono: 'Geist', monospace;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -51,93 +52,99 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-:root {
-  --background: 220 20% 97%;
-  --foreground: 224 71% 4%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 224 71% 4%;
-  --card-border: 220 13% 91%;
-  
-  --popover: 0 0% 100%;
-  --popover-foreground: 224 71% 4%;
-  --popover-border: 220 13% 91%;
-  
-  --primary: 250 89% 55%;
-  --primary-foreground: 210 40% 98%;
-  
-  --secondary: 220 14% 96%;
-  --secondary-foreground: 220 9% 46%;
-  
-  --muted: 220 14% 96%;
-  --muted-foreground: 220 9% 46%;
-  
-  --accent: 250 89% 95%;
-  --accent-foreground: 250 89% 30%;
-  
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 210 40% 98%;
+/*
+ * STRATOS theme — dark navy + emerald.
+ * Reference palette: background #0b1326, primary #4edea3,
+ * surfaces #131b2e / #171f33 / #222a3d, text #dae2fd, muted #bbcabf.
+ * Dark is the default (and only) mode.
+ */
+:root,
+.dark {
+  --background: 222 55% 10%;          /* #0b1326 */
+  --foreground: 226 90% 92%;          /* #dae2fd */
 
-  --success: 160 84% 39%;
-  --success-foreground: 0 0% 100%;
+  --card: 222 42% 13%;                /* #131b2e */
+  --card-foreground: 226 90% 92%;
+  --card-border: 146 10% 26%;         /* #3c4a42 outline-variant */
+
+  --popover: 223 38% 15%;             /* #171f33 */
+  --popover-foreground: 226 90% 92%;
+  --popover-border: 146 10% 26%;
+
+  --primary: 155 69% 59%;             /* #4edea3 */
+  --primary-foreground: 154 100% 11%; /* #003824 */
+
+  --secondary: 222 28% 19%;           /* #222a3d */
+  --secondary-foreground: 150 40% 71%;/* #95d3ba */
+
+  --muted: 223 38% 15%;               /* #171f33 */
+  --muted-foreground: 136 12% 76%;    /* #bbcabf */
+
+  --accent: 158 55% 16%;              /* deep emerald */
+  --accent-foreground: 154 88% 71%;   /* #6ffbbe */
+
+  --destructive: 356 100% 42%;
+  --destructive-foreground: 6 100% 92%; /* #ffdad6 */
+
+  --success: 160 100% 36%;            /* #00b982 */
+  --success-foreground: 158 100% 13%; /* #00422c */
 
   --warning: 38 92% 50%;
-  --warning-foreground: 0 0% 100%;
-  
-  --border: 220 13% 91%;
-  --input: 220 13% 91%;
-  --ring: 250 89% 55%;
-  
-  --radius: 0.5rem;
-}
+  --warning-foreground: 30 100% 10%;
 
-.dark {
-  --background: 224 71% 4%;
-  --foreground: 210 40% 98%;
-  
-  --card: 222 47% 11%;
-  --card-foreground: 210 40% 98%;
-  --card-border: 216 34% 17%;
-  
-  --popover: 222 47% 11%;
-  --popover-foreground: 210 40% 98%;
-  --popover-border: 216 34% 17%;
-  
-  --primary: 250 89% 65%;
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 216 34% 17%;
-  --secondary-foreground: 210 40% 98%;
-  
-  --muted: 216 34% 17%;
-  --muted-foreground: 215 20.2% 65.1%;
-  
-  --accent: 250 40% 20%;
-  --accent-foreground: 210 40% 98%;
-  
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
+  --border: 225 20% 24%;
+  --input: 217 33% 17%;               /* #1E293B */
+  --ring: 155 69% 59%;
 
-  --success: 160 84% 20%;
-  --success-foreground: 210 40% 98%;
-
-  --warning: 38 92% 30%;
-  --warning-foreground: 210 40% 98%;
-  
-  --border: 216 34% 17%;
-  --input: 216 34% 17%;
-  --ring: 250 89% 65%;
+  --radius: 0.375rem;
 }
 
 @layer base {
   * {
     @apply border-border;
   }
+  html {
+    color-scheme: dark;
+  }
   body {
     @apply font-sans antialiased bg-background text-foreground;
   }
   h1, h2, h3, h4, h5, h6 {
+    font-family: 'Hanken Grotesk', sans-serif;
     @apply tracking-tight font-semibold;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Hanken Grotesk', sans-serif;
+  }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .glass-panel {
+    background: hsl(223 38% 15% / 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(155 69% 59% / 0.12);
+  }
+
+  .emerald-glow {
+    box-shadow:
+      0 0 60px -15px hsl(155 69% 59% / 0.25),
+      0 0 0 1px hsl(155 69% 59% / 0.05);
   }
 }
 
