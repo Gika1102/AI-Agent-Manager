@@ -33,8 +33,13 @@ Copy `.env.example` to `.env` and adjust as needed. Key variables:
 | --------------------- | ------------------ | --------------------------------------------------- |
 | `DATABASE_URL`        | `file:./dev.db`    | SQLite datasource (non-`file:` values are ignored). |
 | `EXECUTION_COST_LIMIT`| `1`                | Cost threshold (USD) → `APPROVAL_REQUIRED`.         |
-| `ACTOR_HEADER`        | `x-user-id`        | Header carrying the acting user id.                 |
+| `ACTOR_HEADER`        | `x-user-id`        | Header carrying the acting user id (legacy routes). |
 | `DEFAULT_ACTOR_ID`    | `user-operator`    | Fallback identity when no header is sent.           |
+| `JWT_SECRET`          | dev fallback       | JWT signing secret (**required in production**).     |
+| `JWT_ACCESS_TTL`      | `15m`              | Access-token lifetime.                              |
+| `REFRESH_TOKEN_TTL_DAYS` | `7`             | Refresh-token lifetime (days).                     |
+| `BCRYPT_ROUNDS`       | `10`               | bcrypt cost factor.                                 |
+| `LOGIN_RATE_LIMIT_MAX`| `10`               | Login attempts per window per IP.                   |
 | `CORS_ORIGINS`        | `*`                | Comma-separated allowed origins.                    |
 | `RATE_LIMIT_MAX`      | `100`              | Requests per window per IP.                         |
 
@@ -47,21 +52,72 @@ Copy `.env.example` to `.env` and adjust as needed. Key variables:
 - `build:prod` — `db:setup` + bundle (used by the production deploy build)
 - `typecheck` — `prisma generate` + `tsc --noEmit`
 
-## Simulated identity (RBAC)
+## Authentication (JWT + refresh tokens)
 
-There is **no login flow**. The acting user is resolved from the `x-user-id`
-request header, mapped to a seeded user. Send one of the seeded ids:
+The `/api/auth` and `/api/users` routes use **real authentication**: bcrypt
+password verification, JWT bearer access tokens (15 min), and rotating refresh
+tokens (7 days) persisted in the database. Secrets come from the environment
+(`JWT_SECRET` is required in production — the server fails closed without it).
 
-| Header value    | Role             |
-| --------------- | ---------------- |
-| `user-admin`    | Administrator    |
-| `user-security` | Security Analyst |
-| `user-owner`    | Business Owner   |
-| `user-operator` | Operator (default) |
-| `user-viewer`   | Viewer           |
+### Flow
+
+1. `POST /api/auth/login` with `{ email, password }` → `{ accessToken, refreshToken, user }`.
+   Wrong credentials → `401 { "error": "Invalid credentials" }`.
+2. Send the access token as `Authorization: Bearer <accessToken>` on protected routes.
+3. `POST /api/auth/refresh` with `{ refreshToken }` → a new `{ accessToken, refreshToken }`
+   (the old refresh token is rotated out). Invalid/expired → `401`.
+4. `POST /api/auth/logout` with `{ refreshToken }` (authenticated) revokes it.
+5. `GET /api/auth/me` (authenticated) returns the current user.
+
+The JWT payload embeds `userId`, `name`, `email`, `role`, and `department`.
+
+### Auth + user endpoints
+
+| Method | Path                | Auth               | Description                     |
+| ------ | ------------------- | ------------------ | ------------------------------- |
+| POST   | `/auth/login`       | public             | Verify credentials, issue tokens. |
+| POST   | `/auth/refresh`     | public (refresh)   | Rotate + issue a new access token. |
+| POST   | `/auth/logout`      | Bearer             | Revoke a refresh token.         |
+| GET    | `/auth/me`          | Bearer             | Current user.                   |
+| GET    | `/users`            | `users:read`       | List users.                     |
+| GET    | `/users/:id`        | `users:read`       | Single user.                    |
+| POST   | `/users`            | `users:write`      | Create a user.                  |
+| PUT    | `/users/:id`        | `users:write`      | Update a user.                  |
+| DELETE | `/users/:id`        | `users:write`      | Delete a user.                  |
+
+`users:write` (create/update/delete) is granted only to **Administrator**;
+`users:read` to **Administrator** and **Security Analyst**. Permissions live in
+the centralized matrix (`src/config/permissions.ts`) — never in controllers.
+
+### Seeded credentials
+
+| Email                      | Password       | Role             | Department | `x-user-id`     |
+| -------------------------- | -------------- | ---------------- | ---------- | --------------- |
+| `admin@agentguard.com`     | `admin123`     | Administrator    | IT         | `user-admin`    |
+| `security@agentguard.com`  | `security123`  | Security Analyst | Security   | `user-security` |
+| `business@agentguard.com`  | `business123`  | Business Owner   | Finance    | `user-owner`    |
+| `operator@agentguard.com`  | `operator123`  | Operator         | Operations | `user-operator` |
+| `viewer@agentguard.com`    | `viewer123`    | Viewer           | Executive  | `user-viewer`   |
+
+All passwords are bcrypt-hashed at seed time.
+
+## Legacy simulated identity (governance routes)
+
+The governance routes (`/agents`, `/executions`, `/policies`, `/dashboard`,
+`/audit`) still resolve the acting user from the `x-user-id` header, mapped to a
+seeded user id (see the table above). This is backward-compatible — migrating
+these routes onto JWT is a later step. Send one of the seeded ids.
 
 Unknown ids are rejected with `401`; missing permissions with `403`. The system
-**fails closed**.
+**fails closed** everywhere.
+
+## Audit trail
+
+Every login (success **and** failure), logout, token refresh, and user
+create/update/delete writes to the single shared audit trail (`GET /api/audit`),
+alongside governance decisions. Auth events additionally capture the client
+**IP address** and **user agent**. Each record carries actor, action, reason,
+and correlation id.
 
 ## API surface
 
@@ -114,13 +170,15 @@ src/
   constants/     policy definitions, sensitive keywords, reasons, messages
   enums/         Decision, ExecutionStatus, RiskLevel, AgentStatus, Policy*, Role, Permission, AuditAction
   types/         domain entities + interfaces (IPolicy, IAgentExecutionProvider, repositories)
-  repositories/  the only Prisma-touching layer (agent, execution, policy, audit, user)
+  repositories/  the only Prisma-touching layer (agent, execution, policy, audit, user, refresh-token)
   policies/      pluggable policies + policy-engine (single decision)
   executors/     mock agent executor behind a provider interface
-  services/      orchestration (agent, execution, dashboard, audit)
-  middleware/    rbac, validate (zod), security, error-handler
+  services/      orchestration (agent, execution, dashboard, audit, auth, user)
+  middleware/    rbac, auth (jwt), validate (zod), security, error-handler
+  validators/    local zod request schemas for auth + user routes
   controllers/   thin request/response adapters
-  routes/        route wiring (rbac + validation + controller)
+  routes/        route wiring (rbac/auth + validation + controller)
+  utils/         http-error, async-handler, telemetry, password, tokens, request-meta
   lib/           prisma client, logger
 prisma/
   schema.prisma  data model

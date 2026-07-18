@@ -63,4 +63,16 @@ export const ERROR_MESSAGES = {
   INTERNAL: "An unexpected error occurred.",
   NOT_FOUND: "Resource not found.",
   RATE_LIMITED: "Too many requests. Please slow down.",
+  // --- Authentication ---
+  INVALID_CREDENTIALS: "Invalid credentials",
+  INSUFFICIENT_PERMISSIONS: "Insufficient permissions",
+  MISSING_TOKEN: "Authentication required.",
+  INVALID_TOKEN: "Invalid or expired token.",
+  INVALID_REFRESH_TOKEN: "Invalid or expired refresh token.",
+  ACCOUNT_DISABLED: "This account is disabled.",
+  USER_NOT_FOUND: "User not found.",
+  EMAIL_IN_USE: "A user with this email already exists.",
 } as const;
+
+/** Anonymous actor label used for unauthenticated audit events (failed logins). */
+export const ANONYMOUS_ACTOR = "anonymous";

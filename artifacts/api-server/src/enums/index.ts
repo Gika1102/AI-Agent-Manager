@@ -27,6 +27,11 @@ export enum AgentStatus {
   KILLED = "KILLED",
 }
 
+export enum UserStatus {
+  ACTIVE = "ACTIVE",
+  DISABLED = "DISABLED",
+}
+
 export enum PolicyType {
   SENSITIVE_DATA = "SENSITIVE_DATA",
   COST = "COST",
@@ -60,6 +65,8 @@ export enum Permission {
   DASHBOARD_READ = "dashboard:read",
   ROLES_WRITE = "roles:write",
   AGENTS_CONTROL = "agents:control",
+  USERS_READ = "users:read",
+  USERS_WRITE = "users:write",
 }
 
 export enum AuditAction {
@@ -75,6 +82,13 @@ export enum AuditAction {
   POLICY_UPDATED = "POLICY_UPDATED",
   ROLE_CHANGED = "ROLE_CHANGED",
   ACCESS_DENIED = "ACCESS_DENIED",
+  LOGIN_SUCCESS = "LOGIN_SUCCESS",
+  LOGIN_FAILURE = "LOGIN_FAILURE",
+  LOGOUT = "LOGOUT",
+  TOKEN_REFRESH = "TOKEN_REFRESH",
+  USER_CREATED = "USER_CREATED",
+  USER_UPDATED = "USER_UPDATED",
+  USER_DELETED = "USER_DELETED",
 }
 
 /** Maps a policy decision to the persisted execution status. */

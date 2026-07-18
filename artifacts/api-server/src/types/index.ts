@@ -4,6 +4,7 @@ import type {
   Policy as PrismaPolicy,
   AuditEvent as PrismaAuditEvent,
   User as PrismaUser,
+  RefreshToken as PrismaRefreshToken,
 } from "@prisma/client";
 import type {
   Decision,
@@ -25,13 +26,15 @@ export type ExecutionEntity = PrismaExecution;
 export type PolicyEntity = PrismaPolicy;
 export type AuditEventEntity = PrismaAuditEvent;
 export type UserEntity = PrismaUser;
+export type RefreshTokenEntity = PrismaRefreshToken;
 
-/** The resolved acting identity for a request (from RBAC middleware). */
+/** The resolved acting identity for a request (from RBAC / auth middleware). */
 export interface Actor {
   id: string;
   name: string;
   email: string;
   role: Role;
+  department?: string;
 }
 
 /** Data required to create an execution (post-validation). */
@@ -130,8 +133,41 @@ export interface IAuditRepository {
   findAll(limit?: number): Promise<AuditEventEntity[]>;
 }
 
+/** Fields a caller may set when creating a user (id/timestamps are derived). */
+export type CreateUserData = Omit<
+  PrismaUser,
+  "createdAt" | "updatedAt" | "lastLogin"
+> & { lastLogin?: Date | null };
+
+/** Fields a caller may update on a user. */
+export type UpdateUserData = Partial<
+  Pick<
+    PrismaUser,
+    "name" | "email" | "passwordHash" | "role" | "department" | "status"
+  >
+>;
+
 export interface IUserRepository {
   findById(id: string): Promise<UserEntity | null>;
+  findByEmail(email: string): Promise<UserEntity | null>;
+  findAll(): Promise<UserEntity[]>;
+  create(data: CreateUserData): Promise<UserEntity>;
+  update(id: string, data: UpdateUserData): Promise<UserEntity>;
+  delete(id: string): Promise<void>;
+  updateLastLogin(id: string, when: Date): Promise<void>;
+}
+
+export interface IRefreshTokenRepository {
+  create(data: {
+    id: string;
+    token: string;
+    userId: string;
+    expiresAt: Date;
+  }): Promise<RefreshTokenEntity>;
+  findByToken(token: string): Promise<RefreshTokenEntity | null>;
+  revokeByToken(token: string): Promise<void>;
+  revokeByUser(userId: string): Promise<void>;
+  purgeExpired(now?: Date): Promise<number>;
 }
 
 /** RBAC permission matrix type. */

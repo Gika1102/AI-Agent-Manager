@@ -38,13 +38,38 @@ export function rateLimitMiddleware(): RequestHandler {
   });
 }
 
+/** Stricter rate limiter for the login endpoint (brute-force mitigation). */
+export function loginRateLimitMiddleware(): RequestHandler {
+  return rateLimit({
+    windowMs: config.loginRateLimitWindowMs,
+    max: config.loginRateLimitMax,
+    standardHeaders: true,
+    legacyHeaders: false,
+    handler: (_req: Request, res: Response) => {
+      res.status(429).json({
+        error: "Too Many Requests",
+        message: ERROR_MESSAGES.RATE_LIMITED,
+        status: 429,
+      });
+    },
+  });
+}
+
+/**
+ * Keys whose values must NOT be escaped/trimmed: escaping a password would
+ * corrupt it before hashing/comparison, and tokens/emails must be preserved
+ * verbatim for exact matching.
+ */
+const RAW_VALUE_KEYS = new Set(["password", "email", "refreshToken", "token"]);
+
 /** Recursively escapes string values in the request body to defang injection. */
-function sanitizeValue(value: unknown): unknown {
+function sanitizeValue(value: unknown, key?: string): unknown {
+  if (key && RAW_VALUE_KEYS.has(key)) return value;
   if (typeof value === "string") return validator.escape(value.trim());
-  if (Array.isArray(value)) return value.map(sanitizeValue);
+  if (Array.isArray(value)) return value.map((v) => sanitizeValue(v));
   if (value && typeof value === "object") {
     const out: Record<string, unknown> = {};
-    for (const [k, v] of Object.entries(value)) out[k] = sanitizeValue(v);
+    for (const [k, v] of Object.entries(value)) out[k] = sanitizeValue(v, k);
     return out;
   }
   return value;

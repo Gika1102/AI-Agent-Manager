@@ -18,11 +18,13 @@
   "dependencies": {
     "@prisma/client": "^6.19.3",
     "@workspace/api-zod": "workspace:*",
+    "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "express-rate-limit": "^8.6.0",
     "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
     "pino": "^9.14.0",
     "pino-http": "^10.5.0",
     "prisma": "^6.19.3",
@@ -32,6 +34,7 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "catalog:",
     "@types/validator": "^13.15.10",
     "esbuild": "0.27.3",

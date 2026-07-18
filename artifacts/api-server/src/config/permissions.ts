@@ -19,6 +19,10 @@ export const PERMISSION_MATRIX: PermissionMatrix = {
     Permission.DASHBOARD_READ,
     Permission.ROLES_WRITE,
     Permission.AGENTS_CONTROL,
+    // User management: Administrators are the only role that can create, update
+    // or delete users (least privilege). Read is also granted.
+    Permission.USERS_READ,
+    Permission.USERS_WRITE,
   ],
   [Role.SECURITY_ANALYST]: [
     Permission.AGENTS_READ,
@@ -30,6 +34,9 @@ export const PERMISSION_MATRIX: PermissionMatrix = {
     Permission.AUDIT_READ,
     Permission.DASHBOARD_READ,
     Permission.AGENTS_CONTROL,
+    // Security analysts need to see the user directory for investigations, but
+    // cannot mutate it.
+    Permission.USERS_READ,
   ],
   [Role.BUSINESS_OWNER]: [
     Permission.AGENTS_READ,

@@ -78,17 +78,39 @@ model AuditEvent {
   action        String
   reason        String
   correlationId String
+  ipAddress     String? // Optional: captured for auth events (login/logout/refresh/user mgmt).
+  userAgent     String? // Optional: captured for auth events.
 
   @@index([timestamp])
   @@map("audit_events")
 }
 
 model User {
-  id        String   @id
-  name      String
-  email     String   @unique
-  role      String // Role: ADMINISTRATOR | SECURITY_ANALYST | BUSINESS_OWNER | OPERATOR | VIEWER
-  createdAt DateTime @default(now())
+  id           String    @id
+  name         String
+  email        String    @unique
+  passwordHash String    @default("") // bcrypt hash; empty only for un-migrated legacy rows.
+  role         String // Role: ADMINISTRATOR | SECURITY_ANALYST | BUSINESS_OWNER | OPERATOR | VIEWER
+  department   String    @default("")
+  status       String    @default("ACTIVE") // UserStatus: ACTIVE | DISABLED
+  lastLogin    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt @default(now())
+
+  refreshTokens RefreshToken[]
 
   @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
 }

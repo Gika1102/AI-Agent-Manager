@@ -12,6 +12,11 @@ import { errorHandler, notFoundHandler } from "./middleware/error-handler";
 
 const app: Express = express();
 
+// Trust the single upstream proxy (Replit / load balancer) so req.ip and the
+// X-Forwarded-For header resolve to the real client — required for accurate
+// per-client rate limiting and for the IP captured in auth audit events.
+app.set("trust proxy", 1);
+
 // --- Security layer (every request passes through this before controllers) ---
 app.disable("x-powered-by");
 app.use(helmetMiddleware());

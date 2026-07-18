@@ -1,1 +1,2 @@
 - [Prisma + SQLite on Replit](prisma-sqlite-replit.md) — install-script allowlist, file: URL resolution, stray DATABASE_URL guard, esbuild externalization, deploy seeding.
+- [express-rate-limit + Replit proxy](express-rate-limit-replit-proxy.md) — set `trust proxy` = 1 or X-Forwarded-For throws ERR_ERL_UNEXPECTED_X_FORWARDED_FOR + wrong client IP.

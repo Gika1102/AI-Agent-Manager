@@ -1,7 +1,8 @@
 import { PrismaClient } from "@prisma/client";
-import { RiskLevel, AgentStatus, Role } from "../src/enums";
+import { RiskLevel, AgentStatus, Role, UserStatus } from "../src/enums";
 import { POLICY_DEFINITIONS } from "../src/constants";
 import { config } from "../src/config";
+import { hashPassword } from "../src/utils/password";
 
 const prisma = new PrismaClient({
   datasources: { db: { url: config.databaseUrl } },
@@ -39,13 +40,18 @@ const AGENTS = [
   },
 ];
 
-/** One seeded user per RBAC role (simulated identities for the header mapping). */
+/**
+ * One seeded user per RBAC role. Each has a bcrypt-hashed password and the
+ * documented credentials. Stable ids are preserved (they still back the legacy
+ * header-based identity for the governance routes); email + password now drive
+ * the real login flow. The spec's ADMIN maps to the existing ADMINISTRATOR.
+ */
 const USERS = [
-  { id: "user-admin", name: "Admin User", email: "admin@agentguard.io", role: Role.ADMINISTRATOR },
-  { id: "user-security", name: "Security Analyst", email: "security@agentguard.io", role: Role.SECURITY_ANALYST },
-  { id: "user-owner", name: "Business Owner", email: "owner@agentguard.io", role: Role.BUSINESS_OWNER },
-  { id: "user-operator", name: "Operator", email: "operator@agentguard.io", role: Role.OPERATOR },
-  { id: "user-viewer", name: "Viewer", email: "viewer@agentguard.io", role: Role.VIEWER },
+  { id: "user-admin", name: "Admin User", email: "admin@agentguard.com", password: "admin123", role: Role.ADMINISTRATOR, department: "IT" },
+  { id: "user-security", name: "Security Analyst", email: "security@agentguard.com", password: "security123", role: Role.SECURITY_ANALYST, department: "Security" },
+  { id: "user-owner", name: "Business Owner", email: "business@agentguard.com", password: "business123", role: Role.BUSINESS_OWNER, department: "Finance" },
+  { id: "user-operator", name: "Operator", email: "operator@agentguard.com", password: "operator123", role: Role.OPERATOR, department: "Operations" },
+  { id: "user-viewer", name: "Viewer", email: "viewer@agentguard.com", password: "viewer123", role: Role.VIEWER, department: "Executive" },
 ];
 
 async function main(): Promise<void> {
@@ -84,12 +90,21 @@ async function main(): Promise<void> {
     });
   }
 
-  // RBAC users.
+  // RBAC users — bcrypt-hash the documented passwords; idempotent upsert by id.
   for (const user of USERS) {
+    const passwordHash = await hashPassword(user.password);
+    const fields = {
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      department: user.department,
+      status: UserStatus.ACTIVE,
+      passwordHash,
+    };
     await prisma.user.upsert({
       where: { id: user.id },
-      update: { name: user.name, email: user.email, role: user.role },
-      create: user,
+      update: fields,
+      create: { id: user.id, ...fields },
     });
   }
 
