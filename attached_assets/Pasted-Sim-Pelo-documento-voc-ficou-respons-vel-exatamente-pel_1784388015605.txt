@@ -1,0 +1,340 @@
+Sim. Pelo documento, você ficou responsável exatamente pela parte que mais agrega valor técnico ao projeto: Backend + Motor de Políticas + parte da Segurança. O próprio checklist praticamente descreve o que você precisa construir.
+
+O que eu faria é transformar isso em uma arquitetura simples, mas que pareça enterprise durante a apresentação.
+
+Minha sugestão de arquitetura
+Frontend (React/Next)
+        │
+        ▼
+ REST API (Express ou Next API)
+        │
+        ▼
+Execution Controller
+        │
+        ▼
+Agent Executor
+        │
+        ▼
+Policy Engine
+        │
+        ├── Sensitive Data Policy
+        ├── Cost Policy
+        └── Tool Authorization Policy
+        │
+        ▼
+Execution Logger
+        │
+        ▼
+SQLite / JSON
+
+O fluxo seria
+
+Usuário
+    │
+    ▼
+Escolhe um agente
+    │
+    ▼
+POST /executions
+    │
+    ▼
+Agent Executor
+    │
+    ▼
+Policy Engine
+    │
+    ├── allowed
+    ├── blocked
+    └── approval_required
+    │
+    ▼
+Salva Execution
+    │
+    ▼
+Retorna para o Dashboard
+
+Esse fluxo atende exatamente ao que o documento pede: agente executa, política avalia, decisão é tomada e tudo fica auditado.
+
+Os dois agentes
+
+Eu manteria exatamente os sugeridos.
+
+Agent 1
+
+Customer Support Agent
+
+Pode
+
+consultar pedidos
+responder clientes
+usar CRM
+usar banco de FAQ
+
+Ferramentas
+
+CRM
+Knowledge Base
+Email
+
+Risco
+
+LOW
+Agent 2
+
+Financial Analyst Agent
+
+Pode
+
+consultar faturamento
+gerar relatórios
+exportar dados financeiros
+
+Ferramentas
+
+Finance DB
+Excel Export
+BI
+
+Risco
+
+HIGH
+Modelos
+Agent
+interface Agent {
+    id: string
+    name: string
+    owner: string
+    model: string
+    riskLevel: "LOW" | "MEDIUM" | "HIGH"
+    tools: string[]
+    status: "ACTIVE" | "DISABLED"
+}
+Execution
+interface Execution {
+    id: string
+    agentId: string
+
+    input: string
+
+    action: string
+
+    tool: string
+
+    estimatedCost: number
+
+    duration: number
+
+    decision: "allowed" | "blocked" | "approval_required"
+
+    reason: string
+
+    timestamp: Date
+}
+Policy
+interface Policy {
+
+    id: string
+
+    name: string
+
+    enabled: boolean
+
+    action:
+        | "BLOCK"
+        | "ALLOW"
+        | "APPROVAL"
+
+}
+
+Esses campos batem com o modelo de dados definido no checklist.
+
+Motor de políticas
+
+Aqui entra sua parte de segurança.
+
+Eu faria um arquivo
+
+policyEngine.ts
+
+com uma função
+
+evaluate(execution, agent)
+
+Ela roda todas as políticas.
+
+Política 1
+
+Sensitive Data
+
+if(input.includes("cpf"))
+
+ou
+
+containsSensitiveData()
+
+retorna
+
+BLOCKED
+Política 2
+
+Custo
+
+if(cost > 1)
+
+retorna
+
+APPROVAL_REQUIRED
+Política 3
+
+Ferramenta autorizada
+
+if(!agent.tools.includes(tool))
+
+retorna
+
+BLOCKED
+
+Caso contrário
+
+ALLOWED
+
+É exatamente o conjunto de regras proposto no documento.
+
+Segurança que eu adicionaria
+
+Além do checklist, colocaria algumas validações simples para demonstrar preocupação com segurança.
+
+Sanitização
+validator.escape()
+Validação
+zod
+
+ou
+
+Joi
+Rate Limit
+100 requests/min
+Helmet
+helmet()
+CORS
+
+Liberar somente
+
+Frontend
+Logs
+
+Toda execução gera
+
+UUID
+Timestamp
+Decision
+Policy
+Reason
+Endpoints
+GET /agents
+
+GET /agents/:id
+
+GET /executions
+
+GET /executions/:id
+
+POST /executions
+
+GET /policies
+
+Exatamente os endpoints pedidos.
+
+Estrutura das pastas
+backend
+
+src
+
+controllers/
+
+    agent.controller.ts
+
+    execution.controller.ts
+
+    policy.controller.ts
+
+services/
+
+    agent.service.ts
+
+    execution.service.ts
+
+    policyEngine.ts
+
+repositories/
+
+    execution.repository.ts
+
+models/
+
+    Agent.ts
+
+    Execution.ts
+
+    Policy.ts
+
+routes/
+
+middleware/
+
+    validation.ts
+
+    logger.ts
+
+    error.ts
+
+database/
+
+data/
+
+O diferencial
+
+Eu adicionaria um AI Security Layer antes da execução.
+
+Client
+
+↓
+
+API
+
+↓
+
+Security Layer
+
+↓
+
+Agent
+
+↓
+
+Policy Engine
+
+↓
+
+Execution Logger
+
+Assim, durante o pitch você pode dizer:
+
+"Nenhum agente executa ações diretamente. Toda requisição passa por uma camada de segurança que valida permissões, ferramentas autorizadas, custo estimado e possível exposição de dados sensíveis antes da execução."
+
+Isso soa muito alinhado ao conceito de governança corporativa.
+
+Posso ir além
+
+Se vocês estiverem usando Node.js + Express + TypeScript (ou Next.js API Routes), posso montar uma estrutura praticamente pronta para o hackathon, incluindo:
+
+arquitetura completa de pastas;
+modelos (Agent, Execution, Policy);
+todos os endpoints REST;
+PolicyEngine com as três regras;
+dois agentes mockados;
+persistência em SQLite ou JSON;
+middleware de segurança (Helmet, CORS, Rate Limit, validação com Zod);
+integração preparada para o frontend.
+
+A ideia é que vocês consigam conectar o frontend rapidamente e tenham um backend funcional para a demo, mantendo o escopo enxuto e alinhado aos critérios do documento.

@@ -10,6 +10,12 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: agents
+    description: AI agents management
+  - name: runs
+    description: Agent runs (executions)
+  - name: dashboard
+    description: Dashboard summaries
 paths:
   /healthz:
     get:
@@ -24,6 +30,222 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /agents:
+    get:
+      operationId: listAgents
+      tags: [agents]
+      summary: List all agents
+      responses:
+        "200":
+          description: List of agents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Agent"
+    post:
+      operationId: createAgent
+      tags: [agents]
+      summary: Create an agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Agent"
+  /agents/{id}:
+    get:
+      operationId: getAgent
+      tags: [agents]
+      summary: Get an agent by id
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: The agent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Agent"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorMessage"
+    patch:
+      operationId: updateAgent
+      tags: [agents]
+      summary: Update an agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentUpdate"
+      responses:
+        "200":
+          description: Updated agent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Agent"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorMessage"
+    delete:
+      operationId: deleteAgent
+      tags: [agents]
+      summary: Delete an agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorMessage"
+  /agents/{id}/status:
+    patch:
+      operationId: setAgentStatus
+      tags: [agents]
+      summary: Set agent status (activate/pause)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentStatusInput"
+      responses:
+        "200":
+          description: Updated agent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Agent"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiErrorMessage"
+  /agents/{id}/runs:
+    get:
+      operationId: listAgentRuns
+      tags: [runs]
+      summary: List runs of a specific agent
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Runs of the agent
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgentRun"
+  /runs:
+    get:
+      operationId: listRuns
+      tags: [runs]
+      summary: List recent runs across all agents
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Recent runs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AgentRun"
+    post:
+      operationId: createRun
+      tags: [runs]
+      summary: Record a new run for an agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RunInput"
+      responses:
+        "201":
+          description: Created run
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AgentRun"
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Aggregate stats for the dashboard
+      responses:
+        "200":
+          description: Summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+  /dashboard/activity:
+    get:
+      operationId: getActivityByDay
+      tags: [dashboard]
+      summary: Run counts per day for the last 14 days
+      responses:
+        "200":
+          description: Daily activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/DailyActivity"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +255,142 @@ components:
           type: string
       required:
         - status
-
+    ApiErrorMessage:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    Agent:
+      type: object
+      required:
+        [id, name, description, model, status, systemPrompt, temperature, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        model:
+          type: string
+        status:
+          type: string
+          enum: [active, paused, error]
+        systemPrompt:
+          type: string
+        temperature:
+          type: number
+        createdAt:
+          type: string
+        lastRunAt:
+          type: ["string", "null"]
+        totalRuns:
+          type: integer
+        successRate:
+          type: number
+    AgentInput:
+      type: object
+      required: [name, model]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        model:
+          type: string
+          minLength: 1
+        systemPrompt:
+          type: string
+        temperature:
+          type: number
+    AgentUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+        model:
+          type: string
+          minLength: 1
+        systemPrompt:
+          type: string
+        temperature:
+          type: number
+    AgentStatusInput:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [active, paused, error]
+    AgentRun:
+      type: object
+      required: [id, agentId, agentName, status, startedAt, durationMs]
+      properties:
+        id:
+          type: integer
+        agentId:
+          type: integer
+        agentName:
+          type: string
+        status:
+          type: string
+          enum: [success, failed, running]
+        startedAt:
+          type: string
+        durationMs:
+          type: integer
+        tokensUsed:
+          type: integer
+        summary:
+          type: ["string", "null"]
+    RunInput:
+      type: object
+      required: [agentId, status]
+      properties:
+        agentId:
+          type: integer
+        status:
+          type: string
+          enum: [success, failed, running]
+        durationMs:
+          type: integer
+        tokensUsed:
+          type: integer
+        summary:
+          type: string
+    DashboardSummary:
+      type: object
+      required:
+        [totalAgents, activeAgents, pausedAgents, totalRuns, successRate, tokensUsed]
+      properties:
+        totalAgents:
+          type: integer
+        activeAgents:
+          type: integer
+        pausedAgents:
+          type: integer
+        errorAgents:
+          type: integer
+        totalRuns:
+          type: integer
+        runsToday:
+          type: integer
+        successRate:
+          type: number
+        tokensUsed:
+          type: integer
+    DailyActivity:
+      type: object
+      required: [date, success, failed]
+      properties:
+        date:
+          type: string
+        success:
+          type: integer
+        failed:
+          type: integer

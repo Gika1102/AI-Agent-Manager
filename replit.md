@@ -1,6 +1,6 @@
-# [Project name]
+# Painel de Agentes de IA (NexusControl)
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Dashboard em pt-BR para visualizar e administrar agentes de IA: visão geral com métricas, CRUD de agentes (ativar/pausar), detalhe com configuração e histórico de execuções.
 
 ## Run & Operate
 

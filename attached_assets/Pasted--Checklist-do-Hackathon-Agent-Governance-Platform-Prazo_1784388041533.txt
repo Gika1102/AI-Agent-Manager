@@ -1,0 +1,688 @@
+# Checklist do Hackathon — Agent Governance Platform
+
+**Prazo final:** 16h30
+
+**Objetivo:** demonstrar um fluxo completo no qual um agente executa uma ação, uma política avalia o risco e a plataforma permite, bloqueia ou solicita aprovação.
+
+## 🚨 Critérios de sucesso do MVP
+
+- [ ]  Aplicação publicada e acessível por URL
+- [ ]  Dashboard navegável
+- [ ]  Pelo menos dois agentes cadastrados
+- [ ]  Uma execução permitida
+- [ ]  Uma execução bloqueada
+- [ ]  Motivo da decisão exibido claramente
+- [ ]  Histórico de execuções registrado
+- [ ]  Demo completa funcionando sem depender exclusivamente de API externa
+- [ ]  Pitch e roteiro da apresentação preparados
+- [ ]  Possibilidade de continuar usando mesmo depois do Hackathon terminar
+- [ ]  Uso das features do Replit
+
+---
+
+## 1. Definição do produto — até 11h35
+
+**Responsável:** Produto / Time completo
+
+- [ ]  Definir o nome do produto
+- [ ]  Definir uma frase de posicionamento
+- [x]  Definir o problema que será apresentado (falta de governança dos agentes de AI dentro das organizações)
+- [x]  Definir a persona principal (Gerentes e C-levels)
+- [ ]  Definir as três políticas de governança
+- [ ]  Desenhar o fluxo completo da demo
+- [ ]  Definir quais funcionalidades (Definimos - Bea)
+- [ ]  Dividir responsabilidades entre os integrantes
+- [ ]  Criar repositório ou Repl principal
+- [ ]  Registrar todas as tasks no quadro do time
+- [ ]  Congelar o escopo do MVP
+
+**Entregável:** história da demo definida e tarefas distribuídas.
+
+---
+
+## 2. Estrutura inicial do projeto — até 12h
+
+**Responsável:** Backend / Infra
+
+- [x]  Criar o projeto no Replit
+- [ ]  Configurar frontend
+- [ ]  Configurar backend ou API routes
+- [ ]  Configurar variáveis de ambiente
+- [ ]  Criar dados mockados iniciais
+- [ ]  Criar script de inicialização
+- [ ]  Confirmar que o projeto roda sem erros
+- [ ]  Fazer o primeiro deploy de teste
+
+**Entregável:** aplicação inicial executando e publicável.
+
+---
+
+## 3. Estrutura visual — até 12h30
+
+**Responsável:** Frontend
+
+- [ ]  Criar layout principal
+- [ ]  Criar sidebar ou menu
+- [ ]  Criar página inicial
+- [ ]  Criar página de agentes (organograma)
+- [ ]  Criar página de ações
+- [ ]  Criar página de políticas
+- [ ]  Criar tela de detalhes de uma execução
+- [ ]  Adicionar estados visuais de permitido, bloqueado e aprovação
+- [ ]  Adicionar dados mockados nas telas
+- [ ]  Confirmar navegação entre todas as páginas
+
+**Entregável:** todas as telas existem e são navegáveis.
+
+---
+
+## 4. Modelo de dados — até 12h45
+
+**Responsável:** Backend
+
+### Agentes
+
+- [ ]  Criar estrutura de dados de agentes
+- [ ]  Adicionar nome
+- [ ]  Adicionar proprietário
+- [ ]  Adicionar modelo utilizado
+- [ ]  Adicionar ferramentas autorizadas
+- [ ]  Adicionar nível de risco
+- [ ]  Adicionar status
+
+### Execuções
+
+- [ ]  Criar estrutura de dados de execuções
+- [ ]  Adicionar agente responsável
+- [ ]  Adicionar input ou tarefa
+- [ ]  Adicionar ação solicitada
+- [ ]  Adicionar ferramenta utilizada
+- [ ]  Adicionar custo estimado
+- [ ]  Adicionar duração
+- [ ]  Adicionar decisão
+- [ ]  Adicionar justificativa
+- [ ]  Adicionar timestamp
+
+### Políticas
+
+- [ ]  Criar estrutura de dados de políticas
+- [ ]  Adicionar nome
+- [ ]  Adicionar condição
+- [ ]  Adicionar ação
+- [ ]  Adicionar status ativo ou inativo
+
+**Entregável:** dados consistentes para alimentar todas as telas.
+
+---
+
+## 5. APIs e persistência — até 13h20
+
+**Responsável:** Backend
+
+- [ ]  Criar endpoint para listar agentes
+- [ ]  Criar endpoint para buscar um agente
+- [ ]  Criar endpoint para listar execuções
+- [ ]  Criar endpoint para buscar uma execução
+- [ ]  Criar endpoint para iniciar uma execução
+- [ ]  Criar endpoint para listar políticas
+- [ ]  Salvar resultados das execuções
+- [ ]  Retornar mensagens de erro legíveis
+- [ ]  Testar endpoints principais
+- [ ]  Conectar frontend aos dados reais ou simulados
+
+**Entregável:** clicar em “Executar agente” gera uma nova execução.
+
+---
+
+## 6. Motor de políticas — até 14h10
+
+**Responsável:** Backend / IA
+
+### Política 1 — Dados sensíveis
+
+- [ ]  Detectar palavra-chave ou indicador de dados sensíveis
+- [ ]  Bloquear a execução
+- [ ]  Registrar qual política foi acionada
+- [ ]  Exibir uma justificativa clara
+
+### Política 2 — Limite de custo
+
+- [ ]  Verificar custo estimado
+- [ ]  Comparar custo com o limite configurado
+- [ ]  Solicitar aprovação quando exceder o limite
+- [ ]  Registrar o motivo da decisão
+
+### Política 3 — Ferramentas autorizadas
+
+- [ ]  Verificar a ferramenta solicitada
+- [ ]  Comparar com a lista autorizada do agente
+- [ ]  Permitir ferramentas aprovadas
+- [ ]  Bloquear ferramentas não autorizadas
+
+### Validação do fluxo
+
+- [ ]  Criar cenário permitido
+- [ ]  Criar cenário bloqueado
+- [ ]  Criar cenário que exige aprovação
+- [ ]  Garantir que cada cenário gera um log
+- [ ]  Garantir que a justificativa aparece na interface
+
+**Entregável:** os três resultados possíveis funcionam.
+
+---
+
+## 7. Dashboard e observabilidade — até 14h50
+
+**Responsável:** Frontend
+
+- [ ]  Consumo atual do valor Commitado
+- [ ]  Health panne com status dos agentes: total de agentes x agentes inativos e total de agntes x agentes com warnings
+- [ ]  Mostrar custo total estimado (grafico com estimado + tendencia [previsibilidade])
+- [ ]  Criar organograma de agentes + drill down de detalhes quando vc cria no agente desejado- pagina detalhes
+- [ ]  Adicionar filtros básicos
+- [ ]  Atualizar dashboard - near real time
+
+**Entregável:** dashboard comunica o valor do produto em poucos segundos.
+
+---
+
+## 8. Experiência da demonstração — até 15h10
+
+**Responsável:** Produto + Frontend + Backend
+
+- [ ]  Criar botão “Simular execução”
+- [ ]  Criar seleção do agente
+- [ ]  Criar seleção ou preenchimento da tarefa
+- [ ]  Exibir estado de processamento
+- [ ]  Exibir política sendo avaliada
+- [ ]  Exibir resultado final
+- [ ]  Mostrar detalhes da decisão
+- [ ]  Adicionar a execução ao histórico
+- [ ]  Atualizar os indicadores do dashboard
+- [ ]  Preparar execução permitida previamente
+- [ ]  Preparar execução bloqueada previamente
+- [ ]  Preparar execução que exige aprovação
+
+**Entregável:** fluxo completo demonstrável em menos de dois minutos.
+
+---
+
+## 9. Polimento visual — até 15h25
+
+**Responsável:** Frontend / Design
+
+- [ ]  Revisar espaçamentos e alinhamentos
+- [ ]  Padronizar fontes e tamanhos
+- [ ]  Padronizar botões
+- [ ]  Melhorar textos e labels
+- [ ]  Adicionar badges de status
+- [ ]  Adicionar ícones
+- [ ]  Adicionar loading states
+- [ ]  Adicionar empty states
+- [ ]  Adicionar mensagens de erro
+- [ ]  Verificar contraste e legibilidade
+- [ ]  Testar em tela de notebook
+- [ ]  Remover botões ou telas que não funcionam
+
+**Entregável:** produto visualmente consistente e sem elementos quebrados.
+
+---
+
+## 10. Pitch e documentação — até 15h45
+
+**Responsável:** Produto / Apresentador
+
+### Pitch
+
+- [ ]  Preparar abertura de impacto
+- [ ]  Explicar o problema
+- [ ]  Explicar por que o problema é relevante para empresas
+- [ ]  Apresentar a solução
+- [ ]  Explicar o diferencial
+- [ ]  Preparar a transição para a demo
+- [ ]  Preparar conclusão
+- [ ]  Preparar próximos passos e visão futura
+- [ ]  Cronometrar a apresentação
+- [ ]  Definir quem fala em cada parte
+
+### README
+
+- [ ]  Escrever descrição do produto
+- [ ]  Explicar o problema
+- [ ]  Listar funcionalidades do MVP
+- [ ]  Explicar como executar o projeto
+- [ ]  Documentar variáveis de ambiente
+- [ ]  Adicionar arquitetura simplificada
+- [ ]  Adicionar screenshots
+- [ ]  Identificar claramente funcionalidades simuladas
+- [ ]  Adicionar roadmap futuro
+- [ ]  Adicionar integrantes do time
+
+**Entregável:** pitch ensaiável e README suficiente para avaliação.
+
+---
+
+## 11. Testes e plano de contingência — até 16h10
+
+**Responsável:** Time completo
+
+- [ ]  Testar aplicação do início ao fim
+- [ ]  Testar fluxo permitido
+- [ ]  Testar fluxo bloqueado
+- [ ]  Testar fluxo de aprovação
+- [ ]  Testar atualização do dashboard
+- [ ]  Testar URL do deploy em aba anônima
+- [ ]  Testar em outro computador ou celular
+- [ ]  Verificar erros no console
+- [ ]  Verificar variáveis de ambiente
+- [ ]  Garantir que nenhum segredo aparece no frontend
+- [ ]  Criar dados pré-carregados para a demo
+- [ ]  Preparar screenshots das telas
+- [ ]  Gravar um vídeo curto do fluxo funcionando
+- [ ]  Preparar uma versão da demo sem chamada externa
+- [ ]  Abrir todas as abas necessárias antes da apresentação
+- [ ]  Ensaiar a apresentação completa pelo menos duas vezes
+
+**Entregável:** demo resistente a falhas de internet ou APIs.
+
+---
+
+## 12. Congelamento e submissão — 16h10 até 16h30
+
+**Responsável:** Time completo
+
+- [ ]  Congelar novas funcionalidades
+- [ ]  Corrigir somente bugs críticos
+- [ ]  Confirmar URL final
+- [ ]  Confirmar que o deploy está funcionando
+- [ ]  Confirmar nome e descrição do projeto
+- [ ]  Revisar README
+- [ ]  Revisar critérios do hackathon
+- [ ]  Confirmar formato de submissão
+- [ ]  Enviar todos os links necessários
+- [ ]  Salvar comprovante ou screenshot da submissão
+- [ ]  Fazer última execução da demo
+- [ ]  Deixar ambiente da apresentação preparado
+- [ ]  Respirar — vocês entregaram 😄
+
+## Regra de corte
+
+Se estiver atrasado, priorizem nesta ordem:
+
+1. Fluxo permitido e bloqueado funcionando.
+2. Histórico e justificativa da decisão.
+3. Dashboard básico.
+4. Deploy estável.
+5. Pitch.
+6. Polimento visual.
+7. Gráficos e funcionalidades adicionais.
+
+**Tudo que não fortalece diretamente a demonstração deve sair do escopo.**
+
+> **Empresas conseguem visualizar, controlar e auditar agentes de IA em um único painel.**
+> 
+
+Agora são cerca de **11h11**, então vocês têm aproximadamente **5h20 até 16h30**. Dá para entregar algo convincente. 🚀
+
+## O recorte certo para o MVP
+
+Em vez de “AIOps agêntico completo”, construam um **Agent Governance Control Center** com três capacidades:
+
+1. **Catálogo de agentes**
+Mostra quais agentes existem, quem é o dono, qual modelo usam, quais ferramentas acessam e seu nível de risco.
+2. **Monitoramento de execuções**
+Exibe cada ação do agente: prompt, ferramenta utilizada, custo, duração, status e decisão tomada.
+3. **Políticas de governança**
+Permite definir regras simples, como:
+    - Bloquear agentes que tentem203 acessar dados sensíveis.
+    - Exigir aprovação humana para ações de alto risco.
+    - Limitar custo por execução.
+    - Bloquear ferramentas não autorizadas.
+
+O diferencial da demo não será a quantidade de funcionalidades, mas mostrar:
+
+**Agente tenta executar algo → plataforma avalia a política → permite, bloqueia ou pede aprovação → tudo fica auditado.**
+
+Isso conta uma história enterprise muito clara.
+
+---
+
+# Fluxo ideal da demonstração
+
+Criem dois agentes fictícios ou reais:
+
+### Agente 1: Suporte ao cliente
+
+Pode consultar pedidos e gerar respostas.
+
+### Agente 2: Analista financeiro
+
+Pode consultar informações financeiras, mas tenta exportar dados sensíveis.
+
+Durante a demo:
+
+1. O agente de suporte executa uma tarefa normal.
+2. A plataforma aprova automaticamente.
+3. O agente financeiro tenta realizar uma ação sensível.
+4. A política identifica o risco.
+5. A ação é bloqueada ou enviada para aprovação humana.
+6. O painel mostra o histórico completo da decisão.
+
+Essa segunda execução é o **momento “uau”** da apresentação.
+
+---
+
+# Funcionalidades essenciais
+
+## Precisa estar funcionando
+
+- Dashboard com número de agentes, execuções, bloqueios e custo.
+- Tela com lista de agentes.
+- Timeline ou tabela de execuções.
+- Motor simples de políticas.
+- Uma execução permitida.
+- Uma execução bloqueada.
+- Tela de detalhes com justificativa da decisão.
+- Botão para simular uma nova execução.
+
+## Pode ser simulado
+
+- Integração com múltiplos modelos.
+- Autenticação enterprise.
+- Dados reais de custos.
+- Integração com sistemas corporativos.
+- Detecção avançada de dados pessoais.
+- Aprovação humana complexa.
+
+No hackathon, **simulação bem apresentada vence infraestrutura incompleta**.
+
+---
+
+# Arquitetura rápida
+
+Uma arquitetura bem simples:
+
+```
+Frontend
+  ↓
+API / Backend
+  ↓
+Agent Execution Simulator
+  ↓
+Policy Engine
+  ↓
+Execution Logs / Database
+```
+
+### Stack sugerida no Replit
+
+- **Frontend:** React + Tailwind ou Next.js.
+- **Backend:** Node.js/Express ou API routes do Next.js.
+- **Banco:** Replit Database.
+- **IA:** OpenAI, Anthropic ou modelo disponível no ambiente.
+- **Gráficos:** Recharts.
+- **Políticas:** regras em JavaScript, sem tentar criar um sistema complexo.
+
+Exemplo de regra:
+
+```jsx
+function evaluatePolicy(execution) {
+  if (execution.containsSensitiveData) {
+    return {
+      decision: "blocked",
+      reason: "Sensitive data detected"
+    };
+  }
+
+  if (execution.estimatedCost > 1) {
+    return {
+      decision: "approval_required",
+      reason: "Execution exceeds cost limit"
+    };
+  }
+
+  return {
+    decision: "allowed",
+    reason: "Execution complies with policies"
+  };
+}
+```
+
+---
+
+# Cronograma até 16h30
+
+## 11h15–11h35 — Definição e divisão
+
+Fechem imediatamente:
+
+- Nome do produto.
+- História da demo.
+- Quais são os dois agentes.
+- Quais são as três políticas.
+- Quem faz frontend, backend e apresentação.
+
+Não discutam funcionalidades novas depois das **11h35**.
+
+**Entrega dessa etapa:** fluxo da demo desenhado em cinco ou seis telas.
+
+---
+
+## 11h35–12h30 — Estrutura visual
+
+Construam:
+
+- Sidebar.
+- Dashboard.
+- Página de agentes.
+- Página de execuções.
+- Página de políticas.
+
+Usem dados mockados inicialmente. O objetivo aqui é ter o produto navegável rapidamente.
+
+**Meta às 12h30:** todas as telas existem, mesmo que ainda não façam nada.
+
+---
+
+## 12h30–13h20 — Modelo de dados e backend
+
+Criem estruturas simples:
+
+```
+Agent
+- id
+- name
+- owner
+- model
+- riskLevel
+- tools
+- status
+
+Execution
+- id
+- agentId
+- input
+- action
+- cost
+- duration
+- decision
+- reason
+- timestamp
+
+Policy
+- id
+- name
+- condition
+- action
+- enabled
+```
+
+Implementem endpoints ou funções para:
+
+- Listar agentes.
+- Listar execuções.
+- Criar uma execução.
+- Avaliar políticas.
+- Salvar o resultado.
+
+**Meta às 13h20:** clicar em “Executar agente” gera um registro.
+
+---
+
+## 13h20–14h10 — Motor de governança
+
+Implementem apenas três regras:
+
+1. Dados sensíveis → bloquear.
+2. Custo elevado → pedir aprovação.
+3. Ferramenta autorizada → permitir.
+
+Incluam uma explicação legível:
+
+```
+Decision: Blocked
+
+Policy triggered:
+Sensitive Financial Data Protection
+
+Reason:
+The agent attempted to export customer financial records.
+```
+
+**Meta às 14h10:** uma execução permitida e uma bloqueada funcionando.
+
+---
+
+## 14h10–14h50 — Integração e experiência da demo
+
+Conectem os dados ao dashboard:
+
+- Total de agentes.
+- Execuções nas últimas 24 horas.
+- Taxa de bloqueio.
+- Custo estimado.
+- Gráfico de execuções.
+- Feed recente de atividades.
+
+Adicionem indicadores visuais:
+
+- Verde: permitido.
+- Amarelo: aprovação necessária.
+- Vermelho: bloqueado.
+
+**Meta às 14h50:** fluxo completo funcionando do início ao fim.
+
+---
+
+## 14h50–15h20 — Polimento visual
+
+Melhorem:
+
+- Textos.
+- Estados de loading.
+- Mensagens de erro.
+- Nomes das políticas.
+- Dados da demonstração.
+- Responsividade básica.
+- Tela inicial com proposta de valor.
+
+Uma frase forte para o produto:
+
+> **Observe, control and audit every AI agent operating across your enterprise.**
+> 
+
+Evitem gastar esse tempo ajustando detalhes invisíveis de backend.
+
+---
+
+## 15h20–15h45 — Apresentação
+
+Estruturem o pitch em cinco partes:
+
+1. **Problema:** agentes estão sendo implantados sem visibilidade e controle.
+2. **Risco:** acesso indevido, custos, decisões não auditáveis e violações de políticas.
+3. **Solução:** plano de controle central para agentes corporativos.
+4. **Demo:** execução normal e execução bloqueada.
+5. **Visão:** integração com qualquer framework, modelo ou ferramenta.
+
+---
+
+## 15h45–16h10 — Testes e contingência
+
+Testem o fluxo completo pelo menos três vezes.
+
+Preparem fallback:
+
+- Dados mockados já carregados.
+- Execução pré-gravada no banco.
+- Screenshots das principais telas.
+- Roteiro da demo escrito.
+- Uma URL estável e aberta em outra aba.
+
+Não dependam de uma chamada de IA ao vivo para o momento principal da demo. APIs têm um talento especial para falhar diante de jurados. 😅
+
+---
+
+## 16h10–16h30 — Congelamento e entrega
+
+- Não adicionem novas funcionalidades.
+- Corrijam somente erros críticos.
+- Confirmem deploy e URL.
+- Revisem README.
+- Preparem credenciais, quando necessárias.
+- Façam uma última passagem do pitch.
+
+---
+
+# Divisão para uma equipe de três pessoas
+
+### Pessoa 1 — Frontend
+
+Dashboard, telas, gráficos e experiência da demo.
+
+### Pessoa 2 — Backend
+
+Dados, APIs, motor de políticas e persistência.
+
+### Pessoa 3 — Produto e integração
+
+Fluxo dos agentes, conteúdo, testes, README, pitch e vídeo.
+
+Com duas pessoas, uma fica no frontend e outra assume backend, integração e pitch.
+
+---
+
+# O que não construir hoje
+
+Não tentem implementar:
+
+- RBAC completo.
+- SSO.
+- Kubernetes.
+- Integração com vários agentes reais.
+- Machine learning para identificar riscos.
+- Sistema genérico de regras.
+- Observabilidade distribuída real.
+- Marketplace de agentes.
+- Multi-tenancy completo.
+
+Esses itens entram no roadmap, não no MVP.
+
+## Nome e posicionamento
+
+Algumas opções:
+
+- **AgentGuard**
+- **AgentOps Control**
+- **Sentinel AI**
+- **GovernAI**
+- **AgentControl**
+- **Aegis**
+- **ControlPlane AI**
+
+Meu recorte favorito seria:
+
+> **AgentGuard — The control plane for enterprise AI agents.**
+> 
+
+A ideia é boa porque resolve uma dor que cresce conforme empresas colocam mais agentes em produção. Para hoje, vendam não uma plataforma pronta, mas uma **prova convincente de que existe uma camada central capaz de observar, governar e interromper agentes em tempo real**. Isso é suficientemente ambicioso para impressionar e suficientemente pequeno para entregar.
