@@ -6,7 +6,7 @@ const features = [
     icon: "policy",
     title: "Policy Engine",
     description:
-      "Toda execução de agente passa por avaliação de política antes de rodar: permitida, bloqueada ou encaminhada para aprovação humana.",
+      "Toda execução de agente passa por avaliação de política antes de rodar: permitida ou bloqueada automaticamente.",
   },
   {
     icon: "inventory_2",
@@ -16,9 +16,9 @@ const features = [
   },
   {
     icon: "verified_user",
-    title: "Aprovação Humana",
+    title: "Decisão Autônoma",
     description:
-      "Execuções sensíveis aguardam revisão. Aprove ou rejeite com motivo registrado em trilha de auditoria completa.",
+      "Execuções sensíveis são avaliadas e bloqueadas automaticamente pela política, sem intervenção manual.",
   },
   {
     icon: "payments",
@@ -36,7 +36,7 @@ const features = [
     icon: "receipt_long",
     title: "Trilha de Auditoria",
     description:
-      "Cada decisão do sistema e de revisores fica registrada — quem, quando e por quê.",
+      "Cada decisão do sistema fica registrada — o quê, quando e por quê.",
   },
 ];
 
@@ -88,7 +88,7 @@ export function Landing() {
               <span className="text-primary">controle total</span>.
             </h1>
             <p className="mt-8 text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              Inventário, políticas de execução, aprovação humana e auditoria —
+              Inventário, políticas de execução e auditoria —
               tudo em um painel único para operar agentes autônomos com
               segurança corporativa.
             </p>
