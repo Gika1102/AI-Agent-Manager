@@ -32,7 +32,8 @@ import type {
   HealthStatus,
   ListAuditParams,
   ListExecutionsParams,
-  Policy
+  Policy,
+  TestRecord
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -128,6 +129,83 @@ export function useHealthCheck<TData = Awaited<ReturnType<typeof healthCheck>>, 
  ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
 
   const queryOptions = getHealthCheckQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getListTestRecordsUrl = () => {
+
+
+
+
+  return `/api/test-records`
+}
+
+/**
+ * @summary List test records
+ */
+export const listTestRecords = async ( options?: RequestInit): Promise<TestRecord[]> => {
+
+  return customFetch<TestRecord[]>(getListTestRecordsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListTestRecordsQueryKey = () => {
+    return [
+    `/api/test-records`
+    ] as const;
+    }
+
+
+export const getListTestRecordsQueryOptions = <TData = Awaited<ReturnType<typeof listTestRecords>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTestRecords>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListTestRecordsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listTestRecords>>> = ({ signal }) => listTestRecords({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listTestRecords>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListTestRecordsQueryResult = NonNullable<Awaited<ReturnType<typeof listTestRecords>>>
+export type ListTestRecordsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List test records
+ */
+
+export function useListTestRecords<TData = Awaited<ReturnType<typeof listTestRecords>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listTestRecords>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListTestRecordsQueryOptions(options)
 
   const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
 

@@ -8,6 +8,7 @@ import executionRoutes from "./execution.routes";
 import policyRoutes from "./policy.routes";
 import dashboardRoutes from "./dashboard.routes";
 import auditRoutes from "./audit.routes";
+import testRecordRoutes from "./test-record.routes";
 
 const router: Router = Router();
 
@@ -29,5 +30,6 @@ router.use("/executions", executionRoutes);
 router.use("/policies", policyRoutes);
 router.use("/dashboard", dashboardRoutes);
 router.use("/audit", auditRoutes);
+router.use("/test-records", testRecordRoutes);
 
 export default router;

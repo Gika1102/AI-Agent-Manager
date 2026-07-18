@@ -4,6 +4,7 @@ import type {
   Policy as PrismaPolicy,
   AuditEvent as PrismaAuditEvent,
   User as PrismaUser,
+  TestRecord as PrismaTestRecord,
   RefreshToken as PrismaRefreshToken,
 } from "@prisma/client";
 import type {
@@ -27,6 +28,7 @@ export type PolicyEntity = PrismaPolicy;
 export type AuditEventEntity = PrismaAuditEvent;
 export type UserEntity = PrismaUser;
 export type RefreshTokenEntity = PrismaRefreshToken;
+export type TestRecordEntity = PrismaTestRecord;
 
 /** The resolved acting identity for a request (from RBAC / auth middleware). */
 export interface Actor {
@@ -121,6 +123,10 @@ export interface IExecutionRepository {
   groupByDecision(): Promise<Record<Decision, number>>;
   groupByStatus(): Promise<Record<ExecutionStatus, number>>;
   totalEstimatedCost(): Promise<number>;
+}
+
+export interface ITestRecordRepository {
+  findAll(): Promise<TestRecordEntity[]>;
 }
 
 export interface IPolicyRepository {

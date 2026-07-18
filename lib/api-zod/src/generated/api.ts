@@ -21,6 +21,21 @@ export const HealthCheckResponse = zod.object({
 
 
 /**
+ * @summary List test records
+ */
+export const ListTestRecordsResponseItem = zod.object({
+  "id": zod.number(),
+  "nome": zod.string(),
+  "condicao": zod.string(),
+  "acao": zod.string(),
+  "status": zod.enum(['ATIVO', 'INATIVO']),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+})
+export const ListTestRecordsResponse = zod.array(ListTestRecordsResponseItem)
+
+
+/**
  * @summary List the agent inventory
  */
 export const ListAgentsResponseItem = zod.object({

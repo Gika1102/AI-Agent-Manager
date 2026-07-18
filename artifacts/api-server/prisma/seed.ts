@@ -54,6 +54,14 @@ const USERS = [
   { id: "user-viewer", name: "Executive Viewer", email: "viewer@agentguard.com", password: "Viewer@123", role: Role.VIEWER, department: "Executive" },
 ];
 
+/** Sample records for the test entity (Task: nova entidade de teste). */
+const TEST_RECORDS = [
+  { nome: "João da Silva", condicao: "Cliente ativo há mais de 1 ano", acao: "Enviar e-mail de fidelidade", status: "ATIVO" },
+  { nome: "Maria Oliveira", condicao: "Compra acima de R$ 500", acao: "Aplicar desconto de 10%", status: "ATIVO" },
+  { nome: "Carlos Pereira", condicao: "Sem compras nos últimos 90 dias", acao: "Enviar campanha de reativação", status: "INATIVO" },
+  { nome: "Ana Costa", condicao: "Cadastro incompleto", acao: "Solicitar atualização de dados", status: "ATIVO" },
+];
+
 async function main(): Promise<void> {
   // Agents — upsert by name (unique in practice for the seed set).
   for (const agent of AGENTS) {
@@ -67,6 +75,18 @@ async function main(): Promise<void> {
       await prisma.agent.update({ where: { id: existing.id }, data });
     } else {
       await prisma.agent.create({ data });
+    }
+  }
+
+  // Test records — upsert by nome (unique in practice for the seed set).
+  for (const record of TEST_RECORDS) {
+    const existing = await prisma.testRecord.findFirst({
+      where: { nome: record.nome },
+    });
+    if (existing) {
+      await prisma.testRecord.update({ where: { id: existing.id }, data: record });
+    } else {
+      await prisma.testRecord.create({ data: record });
     }
   }
 
@@ -108,13 +128,14 @@ async function main(): Promise<void> {
     });
   }
 
-  const [agents, policies, users] = await Promise.all([
+  const [agents, policies, users, testRecords] = await Promise.all([
     prisma.agent.count(),
     prisma.policy.count(),
     prisma.user.count(),
+    prisma.testRecord.count(),
   ]);
   console.log(
-    `Seed complete → agents: ${agents}, policies: ${policies}, users: ${users}`,
+    `Seed complete → agents: ${agents}, policies: ${policies}, users: ${users}, testRecords: ${testRecords}`,
   );
 }
 

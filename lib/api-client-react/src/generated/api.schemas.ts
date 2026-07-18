@@ -18,6 +18,24 @@ export interface ApiError {
   status: number;
 }
 
+export type TestRecordStatus = typeof TestRecordStatus[keyof typeof TestRecordStatus];
+
+
+export const TestRecordStatus = {
+  ATIVO: 'ATIVO',
+  INATIVO: 'INATIVO',
+} as const;
+
+export interface TestRecord {
+  id: number;
+  nome: string;
+  condicao: string;
+  acao: string;
+  status: TestRecordStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type AgentRiskLevel = typeof AgentRiskLevel[keyof typeof AgentRiskLevel];
 
 

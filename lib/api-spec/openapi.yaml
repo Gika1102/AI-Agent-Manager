@@ -24,6 +24,8 @@ tags:
     description: Executive / FinOps governance dashboard
   - name: audit
     description: Audit trail
+  - name: test-records
+    description: Test entity records (data-structure validation)
 paths:
   /healthz:
     get:
@@ -38,6 +40,20 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /test-records:
+    get:
+      operationId: listTestRecords
+      tags: [test-records]
+      summary: List test records
+      responses:
+        "200":
+          description: List of test records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TestRecord"
   /agents:
     get:
       operationId: listAgents
@@ -386,6 +402,25 @@ components:
           type: string
         status:
           type: integer
+    TestRecord:
+      type: object
+      required: [id, nome, condicao, acao, status, createdAt, updatedAt]
+      properties:
+        id:
+          type: integer
+        nome:
+          type: string
+        condicao:
+          type: string
+        acao:
+          type: string
+        status:
+          type: string
+          enum: [ATIVO, INATIVO]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
     Agent:
       type: object
       required:

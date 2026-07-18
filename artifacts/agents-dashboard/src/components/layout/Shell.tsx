@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { LayoutDashboard, Users, ActivitySquare, TerminalSquare, LogOut } from "lucide-react";
+import { LayoutDashboard, Users, ActivitySquare, ClipboardList, TerminalSquare, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { logout, useSession } from "@/lib/session";
 
@@ -21,6 +21,7 @@ export function Shell({ children }: ShellProps) {
     { href: "/", label: "Visão Geral", icon: LayoutDashboard },
     { href: "/agents", label: "Agentes", icon: Users },
     { href: "/runs", label: "Execuções", icon: ActivitySquare },
+    { href: "/test-records", label: "Registros de Teste", icon: ClipboardList },
   ];
 
   return (

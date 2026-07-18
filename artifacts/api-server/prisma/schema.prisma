@@ -85,6 +85,18 @@ model AuditEvent {
   @@map("audit_events")
 }
 
+model TestRecord {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  condicao  String
+  acao      String
+  status    String   @default("ATIVO") // TestRecordStatus: ATIVO | INATIVO
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("test_records")
+}
+
 model User {
   id           String    @id
   name         String

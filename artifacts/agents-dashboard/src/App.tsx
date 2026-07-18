@@ -9,6 +9,7 @@ import { Dashboard } from '@/pages/Dashboard';
 import { Agents } from '@/pages/Agents';
 import { AgentDetail } from '@/pages/AgentDetail';
 import { Runs } from '@/pages/Runs';
+import { TestRecords } from '@/pages/TestRecords';
 import { Landing } from '@/pages/Landing';
 import { Login } from '@/pages/Login';
 import { useSession } from '@/lib/session';
@@ -41,6 +42,7 @@ function Router() {
               <Route path="/agents" component={Agents} />
               <Route path="/agents/:id" component={AgentDetail} />
               <Route path="/runs" component={Runs} />
+              <Route path="/test-records" component={TestRecords} />
               <Route component={NotFound} />
             </Switch>
           </Shell>

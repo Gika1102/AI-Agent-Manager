@@ -30,3 +30,5 @@ export * from './policy';
 export * from './policySeverity';
 export * from './policyType';
 export * from './riskDistribution';
+export * from './testRecord';
+export * from './testRecordStatus';
