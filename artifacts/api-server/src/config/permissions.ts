@@ -43,6 +43,9 @@ export const PERMISSION_MATRIX: PermissionMatrix = {
     Permission.EXECUTIONS_READ,
     Permission.EXECUTIONS_CREATE,
     Permission.DASHBOARD_READ,
+    // Operators run incident response from the agent inventory list, so they
+    // can suspend / reactivate / kill an agent directly (governed kill-switch).
+    Permission.AGENTS_CONTROL,
   ],
   [Role.VIEWER]: [
     Permission.AGENTS_READ,

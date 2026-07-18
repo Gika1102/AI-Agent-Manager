@@ -1,5 +1,12 @@
 import { Link } from "wouter";
-import { useListAgents } from "@workspace/api-client-react";
+import { useQueryClient } from "@tanstack/react-query";
+import {
+  useListAgents,
+  useUpdateAgentStatus,
+  getGetDashboardQueryKey,
+  getGetAgentQueryKey,
+  AgentStatusInputStatus,
+} from "@workspace/api-client-react";
 import { Card, CardContent, Badge, Button } from "@/components/ui";
 import {
   Table,
@@ -9,7 +16,24 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Bot, Settings, RefreshCw } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import {
+  Bot,
+  Settings,
+  RefreshCw,
+  ShieldAlert,
+  Play,
+  PauseOctagon,
+  Power,
+} from "lucide-react";
+import { toast } from "sonner";
 
 function riskVariant(risk: string): "success" | "secondary" | "destructive" {
   if (risk === "HIGH" || risk === "CRITICAL") return "destructive";
@@ -19,6 +43,26 @@ function riskVariant(risk: string): "success" | "secondary" | "destructive" {
 
 export function Agents() {
   const { data: agents, isLoading, refetch, isFetching } = useListAgents();
+  const queryClient = useQueryClient();
+  const updateStatus = useUpdateAgentStatus();
+
+  const handleStatusChange = (id: number, status: AgentStatusInputStatus) => {
+    updateStatus.mutate(
+      { id, data: { status } },
+      {
+        onSuccess: (result) => {
+          queryClient.invalidateQueries({ queryKey: getGetAgentQueryKey(id) });
+          queryClient.invalidateQueries({ queryKey: getGetDashboardQueryKey() });
+          refetch();
+          toast.success(`Status atualizado para ${result.status}.`);
+        },
+        onError: (err) => {
+          const e = err as { response?: { data?: { message?: string } } };
+          toast.error(e?.response?.data?.message || "Falha ao alterar status.");
+        },
+      },
+    );
+  };
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -108,15 +152,74 @@ export function Agents() {
                       {agent.businessArea}
                     </TableCell>
                     <TableCell className="text-right">
-                      <Link href={`/agents/${agent.id}`}>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 text-muted-foreground hover:text-primary"
-                        >
-                          <Settings size={14} />
-                        </Button>
-                      </Link>
+                      <div className="flex items-center justify-end gap-1">
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="h-8 w-8 text-muted-foreground hover:text-destructive"
+                              title="Controle de governança"
+                              disabled={updateStatus.isPending}
+                            >
+                              <ShieldAlert size={14} />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-44">
+                            <DropdownMenuLabel>Governança</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                              disabled={
+                                updateStatus.isPending || agent.status === "ACTIVE"
+                              }
+                              onSelect={() =>
+                                handleStatusChange(
+                                  agent.id,
+                                  AgentStatusInputStatus.ACTIVE,
+                                )
+                              }
+                            >
+                              <Play size={14} className="mr-2" /> Reativar
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              disabled={
+                                updateStatus.isPending || agent.status === "SUSPENDED"
+                              }
+                              onSelect={() =>
+                                handleStatusChange(
+                                  agent.id,
+                                  AgentStatusInputStatus.SUSPENDED,
+                                )
+                              }
+                            >
+                              <PauseOctagon size={14} className="mr-2" /> Suspender
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              className="text-destructive focus:text-destructive"
+                              disabled={
+                                updateStatus.isPending || agent.status === "KILLED"
+                              }
+                              onSelect={() =>
+                                handleStatusChange(
+                                  agent.id,
+                                  AgentStatusInputStatus.KILLED,
+                                )
+                              }
+                            >
+                              <Power size={14} className="mr-2" /> Kill-Switch
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                        <Link href={`/agents/${agent.id}`}>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-8 w-8 text-muted-foreground hover:text-primary"
+                          >
+                            <Settings size={14} />
+                          </Button>
+                        </Link>
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))

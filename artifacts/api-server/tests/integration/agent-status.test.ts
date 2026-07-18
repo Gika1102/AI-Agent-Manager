@@ -82,16 +82,6 @@ describe("PATCH /api/agents/:id/status — RBAC (fail closed)", () => {
     assert.equal(json.status, 403);
   });
 
-  it("403 when the role lacks agents:control (OPERATOR)", async () => {
-    const { status, json } = await patchStatus(
-      AGENT_ID,
-      { status: "SUSPENDED" },
-      "user-operator",
-    );
-    assert.equal(status, 403);
-    assert.equal(json.status, 403);
-  });
-
   it("401 when the acting user cannot be resolved", async () => {
     const { status, json } = await patchStatus(
       AGENT_ID,
@@ -104,6 +94,35 @@ describe("PATCH /api/agents/:id/status — RBAC (fail closed)", () => {
 });
 
 describe("PATCH /api/agents/:id/status — authorized roles change status + audit", () => {
+  it("OPERATOR can SUSPEND and reactivate an agent from the inventory (agents:control) with audit", async () => {
+    const suspend = await patchStatus(
+      AGENT_ID,
+      { status: "SUSPENDED", reason: "Operator incident response" },
+      "user-operator",
+    );
+    assert.equal(suspend.status, 200);
+    assert.equal(suspend.json.id, AGENT_ID);
+    assert.equal(suspend.json.status, "SUSPENDED");
+
+    const events = await listAudit("user-admin");
+    const match = events.find(
+      (e) =>
+        e.action === "AGENT_STATUS_CHANGED" &&
+        e.target.includes(`agent:${AGENT_ID}`) &&
+        e.actor.includes("OPERATOR"),
+    );
+    assert.ok(match, "expected an AGENT_STATUS_CHANGED audit event by the operator");
+
+    // Restore to ACTIVE so downstream tests start from a known state.
+    const reactivate = await patchStatus(
+      AGENT_ID,
+      { status: "ACTIVE" },
+      "user-operator",
+    );
+    assert.equal(reactivate.status, 200);
+    assert.equal(reactivate.json.status, "ACTIVE");
+  });
+
   it("SECURITY_ANALYST can SUSPEND an agent and an AGENT_STATUS_CHANGED audit event is written", async () => {
     const { status, json } = await patchStatus(
       AGENT_ID,
