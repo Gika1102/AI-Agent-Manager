@@ -1,2 +1,3 @@
 - [Prisma + SQLite on Replit](prisma-sqlite-replit.md) — install-script allowlist, file: URL resolution, stray DATABASE_URL guard, esbuild externalization, deploy seeding.
 - [express-rate-limit + Replit proxy](express-rate-limit-replit-proxy.md) — set `trust proxy` = 1 or X-Forwarded-For throws ERR_ERL_UNEXPECTED_X_FORWARDED_FOR + wrong client IP.
+- [api-client-react stale dist](api-client-stale-dist.md) — dashboard resolves the client's types via a gitignored rebuilt dist; run `tsc -b lib/api-client-react --force` when src changes.

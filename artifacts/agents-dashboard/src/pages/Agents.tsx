@@ -8,6 +8,7 @@ import {
   AgentStatusInputStatus,
 } from "@workspace/api-client-react";
 import { Card, CardContent, Badge, Button } from "@/components/ui";
+import { Permissions, useHasPermission } from "@/lib/session";
 import {
   Table,
   TableBody,
@@ -45,6 +46,7 @@ export function Agents() {
   const { data: agents, isLoading, refetch, isFetching } = useListAgents();
   const queryClient = useQueryClient();
   const updateStatus = useUpdateAgentStatus();
+  const canControl = useHasPermission(Permissions.AGENTS_CONTROL);
 
   const handleStatusChange = (id: number, status: AgentStatusInputStatus) => {
     updateStatus.mutate(
@@ -153,6 +155,7 @@ export function Agents() {
                     </TableCell>
                     <TableCell className="text-right">
                       <div className="flex items-center justify-end gap-1">
+                        {canControl && (
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button
@@ -210,6 +213,7 @@ export function Agents() {
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
+                        )}
                         <Link href={`/agents/${agent.id}`}>
                           <Button
                             variant="ghost"

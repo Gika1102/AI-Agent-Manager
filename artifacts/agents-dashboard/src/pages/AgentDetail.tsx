@@ -12,6 +12,7 @@ import {
   AgentStatusInputStatus,
 } from "@workspace/api-client-react";
 import { formatDateTime, formatDuration } from "@/lib/utils";
+import { Permissions, useHasPermission } from "@/lib/session";
 import {
   Button,
   Card,
@@ -59,6 +60,8 @@ export function AgentDetail() {
 
   const createExecution = useCreateExecution();
   const updateStatus = useUpdateAgentStatus();
+  const canControl = useHasPermission(Permissions.AGENTS_CONTROL);
+  const canCreateExecution = useHasPermission(Permissions.EXECUTIONS_CREATE);
   const [input, setInput] = useState("Gerar relatório de resumo mensal");
   const [tool, setTool] = useState("");
 
@@ -185,74 +188,78 @@ export function AgentDetail() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm">Disparar Execução</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <div className="space-y-1.5">
-                <Label>Entrada</Label>
-                <Input value={input} onChange={(e) => setInput(e.target.value)} />
-              </div>
-              <div className="space-y-1.5">
-                <Label>Ferramenta (opcional)</Label>
-                <Input
-                  value={tool}
-                  onChange={(e) => setTool(e.target.value)}
-                  placeholder="ex: CRM"
-                />
-              </div>
-              <Button
-                onClick={handleSimulate}
-                disabled={createExecution.isPending}
-                className="w-full gap-2"
-              >
-                <Terminal size={14} />
-                {createExecution.isPending ? "Executando..." : "Executar via Policy Engine"}
-              </Button>
-            </CardContent>
-          </Card>
+          {canCreateExecution && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm">Disparar Execução</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <div className="space-y-1.5">
+                  <Label>Entrada</Label>
+                  <Input value={input} onChange={(e) => setInput(e.target.value)} />
+                </div>
+                <div className="space-y-1.5">
+                  <Label>Ferramenta (opcional)</Label>
+                  <Input
+                    value={tool}
+                    onChange={(e) => setTool(e.target.value)}
+                    placeholder="ex: CRM"
+                  />
+                </div>
+                <Button
+                  onClick={handleSimulate}
+                  disabled={createExecution.isPending}
+                  className="w-full gap-2"
+                >
+                  <Terminal size={14} />
+                  {createExecution.isPending ? "Executando..." : "Executar via Policy Engine"}
+                </Button>
+              </CardContent>
+            </Card>
+          )}
 
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm flex items-center gap-2">
-                <ShieldAlert className="h-4 w-4 text-destructive" />
-                Controle de Governança
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              <p className="text-xs text-muted-foreground">
-                Suspenda ou acione o kill-switch durante um incidente. Agentes
-                suspensos ou desativados não executam.
-              </p>
-              <div className="flex flex-col gap-2">
-                <Button
-                  variant="outline"
-                  onClick={() => handleStatusChange(AgentStatusInputStatus.ACTIVE)}
-                  disabled={updateStatus.isPending || agent.status === "ACTIVE"}
-                  className="w-full gap-2"
-                >
-                  <Play size={14} /> Reativar
-                </Button>
-                <Button
-                  variant="outline"
-                  onClick={() => handleStatusChange(AgentStatusInputStatus.SUSPENDED)}
-                  disabled={updateStatus.isPending || agent.status === "SUSPENDED"}
-                  className="w-full gap-2"
-                >
-                  <PauseOctagon size={14} /> Suspender
-                </Button>
-                <Button
-                  variant="destructive"
-                  onClick={() => handleStatusChange(AgentStatusInputStatus.KILLED)}
-                  disabled={updateStatus.isPending || agent.status === "KILLED"}
-                  className="w-full gap-2"
-                >
-                  <Power size={14} /> Kill-Switch
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          {canControl && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <ShieldAlert className="h-4 w-4 text-destructive" />
+                  Controle de Governança
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <p className="text-xs text-muted-foreground">
+                  Suspenda ou acione o kill-switch durante um incidente. Agentes
+                  suspensos ou desativados não executam.
+                </p>
+                <div className="flex flex-col gap-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => handleStatusChange(AgentStatusInputStatus.ACTIVE)}
+                    disabled={updateStatus.isPending || agent.status === "ACTIVE"}
+                    className="w-full gap-2"
+                  >
+                    <Play size={14} /> Reativar
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => handleStatusChange(AgentStatusInputStatus.SUSPENDED)}
+                    disabled={updateStatus.isPending || agent.status === "SUSPENDED"}
+                    className="w-full gap-2"
+                  >
+                    <PauseOctagon size={14} /> Suspender
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    onClick={() => handleStatusChange(AgentStatusInputStatus.KILLED)}
+                    disabled={updateStatus.isPending || agent.status === "KILLED"}
+                    className="w-full gap-2"
+                  >
+                    <Power size={14} /> Kill-Switch
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
 
         {/* Right: executions */}

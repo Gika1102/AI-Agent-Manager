@@ -2,7 +2,8 @@ import React from "react";
 import { Link, useLocation } from "wouter";
 import { LayoutDashboard, Users, ActivitySquare, ClipboardList, TerminalSquare, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { logout, useSession } from "@/lib/session";
+import { roleLabel, useSession } from "@/lib/session";
+import { logout } from "@/lib/auth";
 
 interface ShellProps {
   children: React.ReactNode;
@@ -12,8 +13,8 @@ export function Shell({ children }: ShellProps) {
   const [location, navigate] = useLocation();
   const session = useSession();
 
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate("/landing");
   };
 
@@ -61,13 +62,15 @@ export function Shell({ children }: ShellProps) {
         <div className="p-4 mt-auto border-t border-border">
           <div className="flex items-center gap-3">
             <div className="h-8 w-8 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center font-bold text-xs shrink-0">
-              {(session?.email?.[0] ?? "O").toUpperCase()}
+              {(session?.user?.name?.[0] ?? "?").toUpperCase()}
             </div>
             <div className="flex flex-col min-w-0 flex-1">
               <span className="text-sm font-medium leading-none truncate">
-                {session?.email || "Operador"}
+                {session?.user?.name || "—"}
               </span>
-              <span className="text-xs text-muted-foreground">Sessão Ativa</span>
+              <span className="text-xs text-muted-foreground truncate">
+                {roleLabel(session?.role)}
+              </span>
             </div>
             <button
               onClick={handleLogout}

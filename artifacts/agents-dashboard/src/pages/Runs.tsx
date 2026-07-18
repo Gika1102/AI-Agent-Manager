@@ -9,6 +9,7 @@ import {
   useRejectExecution,
 } from "@workspace/api-client-react";
 import { formatDateTime, formatDuration } from "@/lib/utils";
+import { Permissions, useHasPermission } from "@/lib/session";
 import {
   Card,
   CardContent,
@@ -52,12 +53,12 @@ export function Runs() {
     isFetching,
   } = useListExecutions({ limit: 50 });
 
-  // The dashboard has no login flow; the API resolves a simulated identity from
-  // the x-user-id header. Governance approvals require the executions:approve
-  // permission, so these actions act as the Security Analyst approver persona.
-  const reviewerRequest = { headers: { "x-user-id": "user-security" } };
-  const approveExecution = useApproveExecution({ request: reviewerRequest });
-  const rejectExecution = useRejectExecution({ request: reviewerRequest });
+  // Approvals are gated to roles that hold executions:approve. The signed-in
+  // identity is attached to every request by the API client, so approvals act
+  // as the logged-in user (no hardcoded reviewer).
+  const canApprove = useHasPermission(Permissions.EXECUTIONS_APPROVE);
+  const approveExecution = useApproveExecution();
+  const rejectExecution = useRejectExecution();
 
   // Reject flow uses a small dialog so the reviewer can record a reason.
   const [rejectTarget, setRejectTarget] = useState<number | null>(null);
@@ -203,7 +204,7 @@ export function Runs() {
                         {formatDateTime(exec.timestamp)}
                       </TableCell>
                       <TableCell className="text-right">
-                        {isPending ? (
+                        {isPending && canApprove ? (
                           <div className="flex justify-end gap-2">
                             <Button
                               size="sm"

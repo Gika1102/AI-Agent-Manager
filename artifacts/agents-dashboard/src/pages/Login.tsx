@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, Link } from "wouter";
-import { login } from "@/lib/session";
+import { login } from "@/lib/auth";
 
 type Stage = "idle" | "authorizing" | "granted";
 
@@ -11,18 +11,23 @@ export function Login() {
   const [biometric, setBiometric] = useState(false);
   const [stage, setStage] = useState<Stage>("idle");
   const [focused, setFocused] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (stage !== "idle") return;
+    setError(null);
     setStage("authorizing");
-    setTimeout(() => {
+    try {
+      const session = await login(email, key);
       setStage("granted");
-      setTimeout(() => {
-        login(email);
-        navigate("/");
-      }, 700);
-    }, 1800);
+      setTimeout(() => navigate(session.redirect), 600);
+    } catch (err) {
+      setStage("idle");
+      setError(
+        err instanceof Error ? err.message : "Falha na autenticação.",
+      );
+    }
   };
 
   return (
@@ -76,6 +81,13 @@ export function Login() {
                 Autenticação Necessária
               </p>
             </div>
+
+            {error && (
+              <div className="w-full mb-4 flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+                <span className="material-symbols-outlined text-[18px]">error</span>
+                {error}
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="w-full space-y-6">
               {/* Corporate email */}
