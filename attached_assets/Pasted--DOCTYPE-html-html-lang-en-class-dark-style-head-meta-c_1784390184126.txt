@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en" class="dark" style=""><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Inter:wght@400;500&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">try{
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#86948a",
+                        "secondary-container": "#0b513d",
+                        "error-container": "#93000a",
+                        "surface-container-lowest": "#060e20",
+                        "on-tertiary": "#003825",
+                        "tertiary": "#45dfa4",
+                        "surface-tint": "#4edea3",
+                        "inverse-primary": "#006c49",
+                        "on-secondary-fixed-variant": "#0b513d",
+                        "background": "#0b1326",
+                        "on-surface-variant": "#bbcabf",
+                        "on-tertiary-container": "#00422c",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary-fixed": "#002114",
+                        "on-primary-fixed-variant": "#005236",
+                        "inverse-on-surface": "#283044",
+                        "on-primary": "#003824",
+                        "on-background": "#dae2fd",
+                        "secondary-fixed": "#b0f0d6",
+                        "surface": "#0b1326",
+                        "tertiary-container": "#00b982",
+                        "on-secondary-container": "#83c2a9",
+                        "on-primary-fixed": "#002113",
+                        "primary-fixed": "#6ffbbe",
+                        "primary": "#4edea3",
+                        "on-error": "#690005",
+                        "surface-variant": "#2d3449",
+                        "surface-container-highest": "#2d3449",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed-dim": "#45dfa4",
+                        "primary-container": "#10b981",
+                        "on-tertiary-fixed-variant": "#005137",
+                        "surface-dim": "#0b1326",
+                        "surface-bright": "#31394d",
+                        "tertiary-fixed": "#68fcbf",
+                        "on-primary-container": "#00422b",
+                        "surface-container-low": "#131b2e",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-surface": "#dae2fd",
+                        "surface-container-high": "#222a3d",
+                        "secondary-fixed-dim": "#95d3ba",
+                        "on-secondary-fixed": "#002117",
+                        "secondary": "#95d3ba",
+                        "surface-container": "#171f33",
+                        "on-secondary": "#003829",
+                        "outline-variant": "#3c4a42",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "margin-mobile": "16px",
+                        "container-max": "1440px",
+                        "gutter": "24px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "data-mono": ["Geist"],
+                        "headline-lg": ["Hanken Grotesk"],
+                        "label-sm": ["Geist"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Hanken Grotesk"],
+                        "display-lg": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "data-mono": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    }catch(_e){}</script><meta charset="utf-8"></head><body class="font-body-md text-body-md overflow-x-hidden selection:bg-primary/30 selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-desktop h-20">
+<div class="flex items-center gap-8">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVCrDY8c-HoR6_NG-xaTVBkt4lKENv1XYeTsoQeDsRoIAFnj5eIe8dlwhM_nXWhkmFqL9r-ooVvn5AiunN5ndBVH2RU7w6KNCjS6zypXUOtIQBXxUiqbf4xCj1ElWAbWN2YxHXqO--sfXuzMFIRlCkoupgOGOIgvBu_23hOlKwjyGLRNQ4vOPo43Aq8YEAXltTbUJuax6LdjaVDObA0aHWrW9K1ip3413uLZ-ov-ufFx7p0BiWyUqvfUX218yVyO0yVQ" alt="TrustDots Logo" class="h-8 w-auto object-contain">
+<div class="hidden md:flex gap-8">
+<a href="#" class="text-primary font-bold border-b-2 border-primary pb-1 font-label-sm text-label-sm">Overview</a>
+<a href="#" class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-sm text-label-sm">Infrastructure</a>
+<a href="#" class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-sm text-label-sm">Security</a>
+<a href="#" class="text-on-surface-variant font-medium hover:text-primary transition-colors font-label-sm text-label-sm">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-all scale-95 active:scale-90">grid_view</button>
+<button class="bg-primary text-on-primary px-6 py-2 font-label-sm text-label-sm rounded-lg hover:brightness-110 transition-all font-bold">Executive Login</button>
+</div>
+</div>
+</nav>
+<!-- Side Navigation (Mobile/Expander) -->
+<div id="sideNav" class="hidden fixed left-0 top-0 h-full w-72 bg-surface-container dark:bg-surface-container border-r border-outline-variant/20 shadow-xl z-[60] py-8 flex flex-col gap-2">
+<div class="px-6 mb-12">
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">COMMAND CENTER</span>
+</div>
+<a class="bg-secondary-container/20 text-primary font-bold border-l-4 border-primary px-6 py-4 flex items-center gap-4 transition-all">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-sm text-label-sm">Strategic Overview</span>
+</a>
+<a class="text-on-surface-variant px-6 py-4 flex items-center gap-4 hover:bg-surface-variant/10 transition-colors">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label-sm text-label-sm">Performance Architecture</span>
+</a>
+<a class="text-on-surface-variant px-6 py-4 flex items-center gap-4 hover:bg-surface-variant/10 transition-colors">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm">Resource Allocation</span>
+</a>
+<a class="text-on-surface-variant px-6 py-4 flex items-center gap-4 hover:bg-surface-variant/10 transition-colors">
+<span class="material-symbols-outlined">shield_lock</span>
+<span class="font-label-sm text-label-sm">Security Protocol</span>
+</a>
+<a class="text-on-surface-variant px-6 py-4 flex items-center gap-4 hover:bg-surface-variant/10 transition-colors">
+<span class="material-symbols-outlined">history_edu</span>
+<span class="font-label-sm text-label-sm">Audit Logs</span>
+</a>
+</div>
+<!-- Main Canvas -->
+<main class="mt-20 min-h-screen">
+<!-- Hero Section -->
+<section class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+
+<div class="absolute inset-0 bg-gradient-to-b from-background/0 via-background/50 to-background"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-desktop text-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container/30 border border-primary/20 rounded-full text-primary font-label-sm text-label-sm mb-8 animate-pulse">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                    SYSTEMS OPERATIONAL - GLOBAL v2.4.0
+                </div>
+<h1 class="font-display-lg text-display-lg text-white mb-6 max-w-4xl mx-auto leading-none">
+                    Strategic Insights for <span class="text-primary italic">Tomorrow's</span> Leaders
+                </h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto mb-12 text-lg">
+                    Orchestrate your enterprise engineering landscape with high-density data visualization and automated executive reporting systems.
+                </p>
+<div class="flex flex-wrap justify-center gap-gutter">
+<button class="bg-primary text-on-primary px-10 py-4 font-label-sm text-label-sm rounded-[4px] font-bold hover:brightness-110 transition-all emerald-glow uppercase tracking-widest">
+                        Initialize Command
+                    </button>
+<button class="border border-outline-variant text-white px-10 py-4 font-label-sm text-label-sm rounded-[4px] font-bold hover:border-primary transition-all uppercase tracking-widest bg-white/5 backdrop-blur-sm">
+                        View Demo Protocol
+                    </button>
+</div>
+</div>
+</section>
+<!-- KPI Grid (Bento Style) -->
+<section class="max-w-container-max mx-auto px-margin-desktop py-20">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter h-auto lg:h-[600px]">
+<!-- Main KPI Card -->
+<div class="md:col-span-2 md:row-span-2 glass-card rounded-xl p-unit*4 flex flex-col justify-between overflow-hidden group">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-2">Total System Efficiency</p>
+<h3 class="font-display-lg text-headline-lg text-white">99.982%</h3>
+</div>
+<div class="bg-primary-container/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+</div>
+<div class="flex-grow flex items-center justify-center py-10">
+
+</div>
+<div class="grid grid-cols-3 gap-4 border-t border-outline-variant/30 pt-6">
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Uptime</p>
+<p class="font-data-mono text-data-mono text-primary">1,420h 32m</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Throttling</p>
+<p class="font-data-mono text-data-mono text-white">0.02%</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Risk Score</p>
+<p class="font-data-mono text-data-mono text-error">Low</p>
+</div>
+</div>
+</div>
+<!-- Resource-->
+<div class="md:col-span-2 glass-card rounded-xl p-unit*4 flex flex-col justify-between hover:bg-surface-variant/20 transition-all cursor-pointer">
+<div class="flex justify-between items-center mb-6">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Resource Allocation</p>
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-body-md text-white">Cloud Infrastructure</span>
+<span class="font-data-mono text-data-mono text-primary">64%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant/40 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[64%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between mb-2">
+<span class="font-body-md text-white">Strategic R&amp;D</span>
+<span class="font-data-mono text-data-mono text-tertiary">22%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant/40 rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[22%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Protocol Card -->
+<div class="md:col-span-1 glass-card rounded-xl p-unit*4 flex flex-col items-center justify-center text-center gap-4 border-l-4 border-l-primary">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">Security Architecture</p>
+<p class="font-headline-lg text-headline-lg text-white">ENFORCED</p>
+</div>
+<div class="bg-secondary-green-dark bg-[#064E3B] text-primary px-3 py-1 rounded-full text-[10px] font-bold uppercase">
+                        Active Monitoring
+                    </div>
+</div>
+<!-- Infrastructure Status -->
+<div class="md:col-span-1 glass-card rounded-xl p-unit*4 flex flex-col justify-between">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Nodes Online</p>
+<div class="flex items-end justify-between">
+<span class="font-headline-lg text-headline-lg text-white">1,248</span>
+<div class="w-12 h-12 flex items-center justify-center border border-primary/20 rounded-full">
+<span class="material-symbols-outlined text-primary text-xl">hub</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Breakdown -->
+<section class="py-24 bg-surface-container-low/50">
+<div class="max-w-container-max mx-auto px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-4">Precision Engineering</p>
+<h2 class="font-headline-lg text-display-lg text-white mb-8 leading-tight">Architecture of Certainty</h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">rocket_launch</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-white text-xl mb-2">Automated Governance</h4>
+<p class="text-on-surface-variant font-body-md">Real-time enforcement of architecture standards across globally distributed teams and cloud regions.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">query_stats</span>
+</div>
+<div>
+<h4 class="font-headline-lg text-white text-xl mb-2">Predictive Resource Modeling</h4>
+<p class="text-on-surface-variant font-body-md">ML-driven forecasting of infrastructure requirements 12 months into the future with 94% accuracy.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<img class="glass-card rounded-2xl w-full h-full object-cover shadow-2xl scale-100 group-hover:scale-[1.02] transition-transform duration-700" data-alt="A futuristic dark interface dashboard showing high-density holographic-style data charts and global network nodes. The lighting is low-key with emerald green glows highlighting specific data points. The aesthetic is ultra-premium, mimicking a top-tier executive command center for a Fortune 500 company." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9h0f2fPxheB__fE5PXwDfJ16eJE6SvIXR2Z7MqAjuz00HO7iclnDn3HDyynyWG8ttUGXWLqWbcpT5G0jLXNHm4rBxbclyW1-qvf0dz82rh5HwwWE-k0Rh2gQBn_rutBtrPSNe02AMt4_jx_seVa32IQjGAWdvmNRAee4ruGB2apsgcPplc7J_myjfid3W2utZ9ZOn-BKG6KmzViJIT3d_1T1UdFM1au4VSmBvtDTjQUlqNp9bikWQ">
+</div>
+</div>
+</div>
+</section>
+<!-- Global Footprint Map Section -->
+<section class="py-24 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-desktop text-center mb-16">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4">Global Infrastructure</p>
+<h2 class="font-headline-lg text-headline-lg text-white">Distributed Intelligence</h2>
+</div>
+<div class="max-w-5xl mx-auto px-margin-desktop h-[500px] relative">
+<div class="absolute inset-0 bg-primary/5 rounded-full blur-[120px] -z-10"></div>
+<div class="w-full h-full glass-card rounded-2xl overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-60" data-alt="A stylized global satellite map with a dark, minimalist theme. Key cities and infrastructure hubs are connected by thin, glowing emerald green lines representing high-speed fiber data transfers. The map is viewed from a slight isometric angle with a sense of immense scale and connectivity." data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPz1Puanm9eNM0Uvd3G3PHK2QQ2my8cuqygjEkmdP70wRSi4i5FEV58L30f-C7OB7ob7Sj2wmWPLAsHH_r8xIsQ7NnCvXqS8IDyfwGPghcRKcQzLIL8qRPxJ_0xPAkMcQN2hHAMb1zx6nLgL-OJLtVEserbmgXa2-po0-q9aqSQeFHhxFMHdt3WZrrjB_aQzgf_OcoU9Wot_blMU1LX2eBqY_0_0ST_Be43YL84KKYB8L9gkL_51OM">
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="text-center">
+<span class="material-symbols-outlined text-primary text-6xl animate-pulse">language</span>
+<p class="mt-4 font-headline-lg text-white tracking-widest">24 REGIONS ONLINE</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/10 w-full py-12">
+<div class="max-w-container-max mx-auto px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex flex-col items-center md:items-start gap-4">
+<img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD26GBdqR_TORZDY2ZT3WwarNkf_eOOQKw6j70EqZs-xIaTz-pA9C2ARpgbwsLagPYM-yRJ-M99KCzIjQfnJW1kE7BrqmhmW_4deKUk-Gse22CcWnFtSHTO4qTXqswAll7Ujc98EuQWg_TNToStsA30RjiFFqDvPs-mOG1pTQMjTSq7bc2qzz0OBDqoWZYQYBaY0OMSD4UboGlXvxayZiKQz7Q7i0Rp_5E86wecc8mfO1fzXIQRNS1Q24NBK-IjG_EeLA" alt="TrustDots Logo" class="h-10 w-auto object-contain mb-2">
+<p class="font-body-md text-body-md text-on-surface-variant text-center md:text-left max-w-sm">
+                    Strategic Executive Systems for high-stakes engineering leadership. Precise. Predictive. Permanent.
+                </p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 text-on-surface-variant font-label-sm text-label-sm">
+<a class="hover:text-primary transition-colors" href="#">Governance</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Architecture</a>
+<a class="hover:text-primary transition-colors" href="#">Security Whitepaper</a>
+<a class="hover:text-primary transition-colors" href="#">API Reference</a>
+</div>
+<div class="text-on-surface-variant opacity-80 hover:opacity-100 transition-all flex gap-4">
+<span class="material-symbols-outlined text-2xl cursor-pointer">public</span>
+<span class="material-symbols-outlined text-2xl cursor-pointer">monitoring</span>
+<span class="material-symbols-outlined text-2xl cursor-pointer">security</span>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-desktop mt-12 pt-8 border-t border-outline-variant/5 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant/60 uppercase">© 2024 STRATOS EXECUTIVE SYSTEMS. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-6">
+<span class="font-data-mono text-data-mono text-primary/40 uppercase">Latency: 22ms</span>
+<span class="font-data-mono text-data-mono text-primary/40 uppercase">Cluster: US-East-1</span>
+</div>
+</div>
+</footer>
+<!-- Micro-Interactions -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Magnetic effect for primary buttons
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousemove', (e) => {
+                    const rect = btn.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = `translate(0, 0)`;
+                });
+            });
+
+            // Smooth reveal animation on scroll
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body></html>
