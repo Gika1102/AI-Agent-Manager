@@ -68,3 +68,25 @@ export function roleHasPermission(role: Role, permission: Permission): boolean {
   if (!granted) return false;
   return granted.includes(permission);
 }
+
+/**
+ * Single source of truth mapping each role to the dashboard route a role-aware
+ * frontend should land on after login.
+ */
+export const ROLE_REDIRECTS: Record<Role, string> = {
+  [Role.ADMINISTRATOR]: "/dashboard/admin",
+  [Role.SECURITY_ANALYST]: "/dashboard/security",
+  [Role.BUSINESS_OWNER]: "/dashboard/business",
+  [Role.OPERATOR]: "/dashboard/operator",
+  [Role.VIEWER]: "/dashboard/viewer",
+};
+
+/** Returns the permission list granted to a role (empty for an unknown role). */
+export function permissionsForRole(role: Role): Permission[] {
+  return PERMISSION_MATRIX[role] ?? [];
+}
+
+/** Returns the dashboard redirect path for a role (defaults to "/dashboard"). */
+export function redirectForRole(role: Role): string {
+  return ROLE_REDIRECTS[role] ?? "/dashboard";
+}

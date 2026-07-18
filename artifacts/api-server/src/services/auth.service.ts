@@ -3,7 +3,8 @@ import { refreshTokenRepository } from "../repositories/refresh-token.repository
 import { auditService, type AuditService } from "./audit.service";
 import { AppError } from "../utils/http-error";
 import { ERROR_MESSAGES } from "../constants";
-import { AuditAction, Role, UserStatus } from "../enums";
+import { AuditAction, Permission, Role, UserStatus } from "../enums";
+import { permissionsForRole, redirectForRole } from "../config/permissions";
 import { verifyPassword } from "../utils/password";
 import { signAccessToken, createRefreshToken } from "../utils/tokens";
 import { newCorrelationId } from "../utils/telemetry";
@@ -25,11 +26,20 @@ export interface LoginResult {
   accessToken: string;
   refreshToken: string;
   user: PublicUser;
+  permissions: Permission[];
+  redirect: string;
 }
 
 export interface RefreshResult {
   accessToken: string;
   refreshToken: string;
+}
+
+/** Shape returned by GET /auth/me — profile plus role-derived RBAC context. */
+export interface MeResult {
+  user: PublicUser;
+  permissions: Permission[];
+  redirect: string;
 }
 
 /**
@@ -93,10 +103,13 @@ export class AuthService {
       ...meta,
     });
 
+    const role = user.role as Role;
     return {
       accessToken,
       refreshToken: refresh.token,
       user: toPublicUser(user),
+      permissions: permissionsForRole(role),
+      redirect: redirectForRole(role),
     };
   }
 
@@ -165,12 +178,17 @@ export class AuthService {
     });
   }
 
-  async me(userId: string): Promise<PublicUser> {
+  async me(userId: string): Promise<MeResult> {
     const user = await this.users.findById(userId);
     if (!user) {
       throw AppError.unauthorized(ERROR_MESSAGES.INVALID_TOKEN);
     }
-    return toPublicUser(user);
+    const role = user.role as Role;
+    return {
+      user: toPublicUser(user),
+      permissions: permissionsForRole(role),
+      redirect: redirectForRole(role),
+    };
   }
 
   private issueAccessToken(user: UserEntity): string {

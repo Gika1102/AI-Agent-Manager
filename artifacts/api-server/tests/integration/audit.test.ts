@@ -99,7 +99,7 @@ describe("GET /api/audit — governance decisions are audited", () => {
       (e: any) => e.action === "EXECUTION_ALLOWED" && e.target.includes("agent:"),
     );
     assert.ok(allowed, "expected an EXECUTION_ALLOWED audit event");
-    assert.match(allowed.actor, /Operator \(OPERATOR\)/);
+    assert.match(allowed.actor, /Operations User \(OPERATOR\)/);
   });
 
   it("writes an EXECUTION_BLOCKED event for a blocked execution", async () => {

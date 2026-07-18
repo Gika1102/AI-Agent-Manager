@@ -47,11 +47,11 @@ const AGENTS = [
  * the real login flow. The spec's ADMIN maps to the existing ADMINISTRATOR.
  */
 const USERS = [
-  { id: "user-admin", name: "Admin User", email: "admin@agentguard.com", password: "admin123", role: Role.ADMINISTRATOR, department: "IT" },
-  { id: "user-security", name: "Security Analyst", email: "security@agentguard.com", password: "security123", role: Role.SECURITY_ANALYST, department: "Security" },
-  { id: "user-owner", name: "Business Owner", email: "business@agentguard.com", password: "business123", role: Role.BUSINESS_OWNER, department: "Finance" },
-  { id: "user-operator", name: "Operator", email: "operator@agentguard.com", password: "operator123", role: Role.OPERATOR, department: "Operations" },
-  { id: "user-viewer", name: "Viewer", email: "viewer@agentguard.com", password: "viewer123", role: Role.VIEWER, department: "Executive" },
+  { id: "user-admin", name: "System Administrator", email: "admin@agentguard.com", password: "Admin@123", role: Role.ADMINISTRATOR, department: "IT" },
+  { id: "user-security", name: "Security Analyst", email: "security@agentguard.com", password: "Security@123", role: Role.SECURITY_ANALYST, department: "Security" },
+  { id: "user-owner", name: "Business Owner", email: "business@agentguard.com", password: "Business@123", role: Role.BUSINESS_OWNER, department: "Finance" },
+  { id: "user-operator", name: "Operations User", email: "operator@agentguard.com", password: "Operator@123", role: Role.OPERATOR, department: "Operations" },
+  { id: "user-viewer", name: "Executive Viewer", email: "viewer@agentguard.com", password: "Viewer@123", role: Role.VIEWER, department: "Executive" },
 ];
 
 async function main(): Promise<void> {

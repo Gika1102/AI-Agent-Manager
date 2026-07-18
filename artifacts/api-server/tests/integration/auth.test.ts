@@ -17,8 +17,8 @@ let db: TestDatabase;
 let server: Server;
 let baseUrl: string;
 
-const ADMIN = { email: "admin@agentguard.com", password: "admin123" };
-const VIEWER = { email: "viewer@agentguard.com", password: "viewer123" };
+const ADMIN = { email: "admin@agentguard.com", password: "Admin@123" };
+const VIEWER = { email: "viewer@agentguard.com", password: "Viewer@123" };
 
 async function post(path: string, body: unknown, token?: string) {
   const headers: Record<string, string> = { "content-type": "application/json" };
@@ -71,6 +71,10 @@ describe("POST /api/auth/login", () => {
     assert.equal(json.user.role, "ADMINISTRATOR");
     // The password hash must never be exposed.
     assert.equal(json.user.passwordHash, undefined);
+    // Role-aware fields the frontend needs.
+    assert.ok(Array.isArray(json.permissions));
+    assert.ok(json.permissions.includes("users:write"));
+    assert.equal(json.redirect, "/dashboard/admin");
   });
 
   it("returns 401 { error: 'Invalid credentials' } for a wrong password", async () => {
@@ -103,6 +107,10 @@ describe("GET /api/auth/me", () => {
     const { status, json } = await get("/api/auth/me", accessToken);
     assert.equal(status, 200);
     assert.equal(json.user.email, ADMIN.email);
+    // Same role-aware context returned by login.
+    assert.ok(Array.isArray(json.permissions));
+    assert.ok(json.permissions.includes("users:write"));
+    assert.equal(json.redirect, "/dashboard/admin");
   });
 
   it("returns 401 without a token", async () => {

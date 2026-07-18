@@ -93,11 +93,11 @@ the centralized matrix (`src/config/permissions.ts`) — never in controllers.
 
 | Email                      | Password       | Role             | Department | `x-user-id`     |
 | -------------------------- | -------------- | ---------------- | ---------- | --------------- |
-| `admin@agentguard.com`     | `admin123`     | Administrator    | IT         | `user-admin`    |
-| `security@agentguard.com`  | `security123`  | Security Analyst | Security   | `user-security` |
-| `business@agentguard.com`  | `business123`  | Business Owner   | Finance    | `user-owner`    |
-| `operator@agentguard.com`  | `operator123`  | Operator         | Operations | `user-operator` |
-| `viewer@agentguard.com`    | `viewer123`    | Viewer           | Executive  | `user-viewer`   |
+| `admin@agentguard.com`     | `Admin@123`    | Administrator    | IT         | `user-admin`    |
+| `security@agentguard.com`  | `Security@123` | Security Analyst | Security   | `user-security` |
+| `business@agentguard.com`  | `Business@123` | Business Owner   | Finance    | `user-owner`    |
+| `operator@agentguard.com`  | `Operator@123` | Operator         | Operations | `user-operator` |
+| `viewer@agentguard.com`    | `Viewer@123`   | Viewer           | Executive  | `user-viewer`   |
 
 All passwords are bcrypt-hashed at seed time.
 

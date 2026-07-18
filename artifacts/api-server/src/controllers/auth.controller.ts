@@ -31,7 +31,7 @@ export const authController = {
   async me(req: Request, res: Response): Promise<void> {
     const actor = req.actor;
     if (!actor) throw AppError.unauthorized("Missing actor.");
-    const user = await authService.me(actor.id);
-    res.json({ user });
+    const result = await authService.me(actor.id);
+    res.json(result);
   },
 };
