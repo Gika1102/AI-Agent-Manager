@@ -29,6 +29,10 @@ export class AppError extends Error {
     return new AppError(404, error, message);
   }
 
+  static conflict(message: string, error = "Conflict"): AppError {
+    return new AppError(409, error, message);
+  }
+
   static internal(message: string, error = "Internal Server Error"): AppError {
     return new AppError(500, error, message);
   }

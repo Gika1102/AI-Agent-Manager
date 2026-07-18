@@ -226,6 +226,98 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /executions/{id}/approve:
+    post:
+      operationId: approveExecution
+      tags: [executions]
+      summary: Approve an execution held for review
+      description: >
+        Approves an execution currently in PENDING_APPROVAL, transitioning it to
+        COMPLETED and writing an audit event with the acting approver, reason and
+        correlation id. Requires the executions:approve permission.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApprovalDecisionInput"
+      responses:
+        "200":
+          description: The approved execution
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Execution"
+        "403":
+          description: Forbidden (missing permission)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Execution not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Execution is not awaiting approval
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /executions/{id}/reject:
+    post:
+      operationId: rejectExecution
+      tags: [executions]
+      summary: Reject an execution held for review
+      description: >
+        Rejects an execution currently in PENDING_APPROVAL, transitioning it to
+        BLOCKED and writing an audit event with the acting approver, reason and
+        correlation id. Requires the executions:approve permission.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApprovalDecisionInput"
+      responses:
+        "200":
+          description: The rejected execution
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Execution"
+        "403":
+          description: Forbidden (missing permission)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Execution not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: Execution is not awaiting approval
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /policies:
     get:
       operationId: listPolicies
@@ -424,6 +516,12 @@ components:
           type: string
         estimatedCost:
           type: number
+    ApprovalDecisionInput:
+      type: object
+      properties:
+        reason:
+          type: string
+          description: Optional note explaining the approval or rejection.
     Policy:
       type: object
       required:

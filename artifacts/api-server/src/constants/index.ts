@@ -20,6 +20,8 @@ export const REASONS = {
     "Agent is not active (suspended or kill-switched) and cannot execute.",
   POLICY_EVALUATION_FAILED:
     "Policy evaluation failed; execution blocked by fail-closed default.",
+  EXECUTION_APPROVED: "Execution approved by reviewer.",
+  EXECUTION_REJECTED: "Execution rejected by reviewer.",
 } as const;
 
 /** Canonical policy definitions used for seeding and reference. */
@@ -53,6 +55,8 @@ export const POLICY_DEFINITIONS = [
 export const ERROR_MESSAGES = {
   AGENT_NOT_FOUND: "Agent not found.",
   EXECUTION_NOT_FOUND: "Execution not found.",
+  EXECUTION_NOT_PENDING:
+    "Execution is not awaiting approval and cannot be approved or rejected.",
   VALIDATION_FAILED: "Request validation failed.",
   UNAUTHENTICATED: "Unable to resolve acting user from request.",
   FORBIDDEN: "You do not have permission to perform this action.",

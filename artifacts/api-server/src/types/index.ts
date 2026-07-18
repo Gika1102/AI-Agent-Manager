@@ -107,6 +107,10 @@ export interface IAgentRepository {
 
 export interface IExecutionRepository {
   create(data: Omit<PrismaExecution, "id" | "timestamp">): Promise<ExecutionEntity>;
+  update(
+    id: number,
+    data: Partial<Omit<PrismaExecution, "id" | "timestamp">>,
+  ): Promise<ExecutionEntity>;
   findAll(limit?: number): Promise<ExecutionEntity[]>;
   findById(id: number): Promise<ExecutionEntity | null>;
   findByAgentId(agentId: number): Promise<ExecutionEntity[]>;

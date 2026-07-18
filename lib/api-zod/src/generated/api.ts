@@ -213,6 +213,68 @@ export const GetExecutionResponse = zod.object({
 
 
 /**
+ * Approves an execution currently in PENDING_APPROVAL, transitioning it to COMPLETED and writing an audit event with the acting approver, reason and correlation id. Requires the executions:approve permission.
+ * @summary Approve an execution held for review
+ */
+export const ApproveExecutionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const ApproveExecutionBody = zod.object({
+  "reason": zod.string().optional().describe('Optional note explaining the approval or rejection.')
+})
+
+export const ApproveExecutionResponse = zod.object({
+  "id": zod.number(),
+  "agentId": zod.number(),
+  "input": zod.string(),
+  "action": zod.string(),
+  "tool": zod.string(),
+  "estimatedCost": zod.number(),
+  "duration": zod.number(),
+  "latency": zod.number(),
+  "decision": zod.enum(['ALLOWED', 'BLOCKED', 'APPROVAL_REQUIRED']),
+  "reason": zod.string(),
+  "triggeredPolicy": zod.string().nullish(),
+  "status": zod.enum(['COMPLETED', 'BLOCKED', 'PENDING_APPROVAL']),
+  "traceId": zod.string(),
+  "spanId": zod.string(),
+  "timestamp": zod.string()
+})
+
+
+/**
+ * Rejects an execution currently in PENDING_APPROVAL, transitioning it to BLOCKED and writing an audit event with the acting approver, reason and correlation id. Requires the executions:approve permission.
+ * @summary Reject an execution held for review
+ */
+export const RejectExecutionParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const RejectExecutionBody = zod.object({
+  "reason": zod.string().optional().describe('Optional note explaining the approval or rejection.')
+})
+
+export const RejectExecutionResponse = zod.object({
+  "id": zod.number(),
+  "agentId": zod.number(),
+  "input": zod.string(),
+  "action": zod.string(),
+  "tool": zod.string(),
+  "estimatedCost": zod.number(),
+  "duration": zod.number(),
+  "latency": zod.number(),
+  "decision": zod.enum(['ALLOWED', 'BLOCKED', 'APPROVAL_REQUIRED']),
+  "reason": zod.string(),
+  "triggeredPolicy": zod.string().nullish(),
+  "status": zod.enum(['COMPLETED', 'BLOCKED', 'PENDING_APPROVAL']),
+  "traceId": zod.string(),
+  "spanId": zod.string(),
+  "timestamp": zod.string()
+})
+
+
+/**
  * @summary List governance policies
  */
 export const ListPoliciesResponseItem = zod.object({

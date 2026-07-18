@@ -20,4 +20,28 @@ export const executionController = {
     const execution = await executionService.create(body, actor);
     res.status(201).json(execution);
   },
+
+  async approve(req: Request, res: Response): Promise<void> {
+    const actor = req.actor;
+    if (!actor) throw AppError.unauthorized("Missing actor.");
+    const reason = (req.body as { reason?: string })?.reason;
+    const execution = await executionService.approve(
+      Number(req.params["id"]),
+      actor,
+      reason,
+    );
+    res.json(execution);
+  },
+
+  async reject(req: Request, res: Response): Promise<void> {
+    const actor = req.actor;
+    if (!actor) throw AppError.unauthorized("Missing actor.");
+    const reason = (req.body as { reason?: string })?.reason;
+    const execution = await executionService.reject(
+      Number(req.params["id"]),
+      actor,
+      reason,
+    );
+    res.json(execution);
+  },
 };

@@ -13,6 +13,7 @@ export * from './agentStatus';
 export * from './agentStatusInput';
 export * from './agentStatusInputStatus';
 export * from './apiError';
+export * from './approvalDecisionInput';
 export * from './auditEvent';
 export * from './costPerAgent';
 export * from './costPerDepartment';

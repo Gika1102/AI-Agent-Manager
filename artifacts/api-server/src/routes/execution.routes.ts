@@ -1,8 +1,12 @@
 import { Router } from "express";
 import {
+  ApproveExecutionBody,
+  ApproveExecutionParams,
   CreateExecutionBody,
   GetExecutionParams,
   ListExecutionsQueryParams,
+  RejectExecutionBody,
+  RejectExecutionParams,
 } from "@workspace/api-zod";
 import { executionController } from "../controllers/execution.controller";
 import { validate } from "../middleware/validate";
@@ -31,6 +35,20 @@ router.get(
   requirePermission(Permission.EXECUTIONS_READ),
   validate({ params: GetExecutionParams }),
   asyncHandler(executionController.getById),
+);
+
+router.post(
+  "/:id/approve",
+  requirePermission(Permission.EXECUTIONS_APPROVE),
+  validate({ params: ApproveExecutionParams, body: ApproveExecutionBody }),
+  asyncHandler(executionController.approve),
+);
+
+router.post(
+  "/:id/reject",
+  requirePermission(Permission.EXECUTIONS_APPROVE),
+  validate({ params: RejectExecutionParams, body: RejectExecutionBody }),
+  asyncHandler(executionController.reject),
 );
 
 export default router;

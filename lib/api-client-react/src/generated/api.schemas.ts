@@ -113,6 +113,11 @@ export interface ExecutionInput {
   estimatedCost?: number;
 }
 
+export interface ApprovalDecisionInput {
+  /** Optional note explaining the approval or rejection. */
+  reason?: string;
+}
+
 export type PolicyType = typeof PolicyType[keyof typeof PolicyType];
 
 

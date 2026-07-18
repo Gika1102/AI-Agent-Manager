@@ -8,6 +8,8 @@ import { AppError } from "../utils/http-error";
 import { ERROR_MESSAGES, REASONS } from "../constants";
 import {
   AgentStatus,
+  AuditAction,
+  ExecutionStatus,
   DECISION_TO_STATUS,
   DECISION_TO_AUDIT_ACTION,
 } from "../enums";
@@ -122,6 +124,71 @@ export class ExecutionService {
     });
 
     return execution;
+  }
+
+  /** Approve a held execution: PENDING_APPROVAL -> COMPLETED, audited. */
+  async approve(
+    id: number,
+    actor: Actor,
+    reason?: string,
+  ): Promise<ExecutionEntity> {
+    return this.resolveApproval(
+      id,
+      actor,
+      ExecutionStatus.COMPLETED,
+      AuditAction.EXECUTION_APPROVED,
+      reason?.trim() || REASONS.EXECUTION_APPROVED,
+    );
+  }
+
+  /** Reject a held execution: PENDING_APPROVAL -> BLOCKED, audited. */
+  async reject(
+    id: number,
+    actor: Actor,
+    reason?: string,
+  ): Promise<ExecutionEntity> {
+    return this.resolveApproval(
+      id,
+      actor,
+      ExecutionStatus.BLOCKED,
+      AuditAction.EXECUTION_REJECTED,
+      reason?.trim() || REASONS.EXECUTION_REJECTED,
+    );
+  }
+
+  private async resolveApproval(
+    id: number,
+    actor: Actor,
+    status: ExecutionStatus,
+    action: AuditAction,
+    reason: string,
+  ): Promise<ExecutionEntity> {
+    const correlationId = newCorrelationId();
+
+    // 1. Load the execution (404 if missing).
+    const execution = await this.getById(id);
+
+    // 2. Only executions actually held for review may be resolved.
+    if (execution.status !== ExecutionStatus.PENDING_APPROVAL) {
+      throw AppError.conflict(
+        ERROR_MESSAGES.EXECUTION_NOT_PENDING,
+        "Execution Not Pending Approval",
+      );
+    }
+
+    // 3. Transition status + record the reviewer's reason on the execution.
+    const updated = await this.repo.update(id, { status, reason });
+
+    // 4. Write the audit event with actor, reason and correlation id.
+    await this.audit.record({
+      actor,
+      target: `execution:${execution.id} agent:${execution.agentId}`,
+      action,
+      reason,
+      correlationId,
+    });
+
+    return updated;
   }
 }
 

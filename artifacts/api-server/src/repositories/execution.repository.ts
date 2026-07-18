@@ -10,6 +10,13 @@ class ExecutionRepository implements IExecutionRepository {
     return prisma.execution.create({ data });
   }
 
+  async update(
+    id: number,
+    data: Partial<Omit<PrismaExecution, "id" | "timestamp">>,
+  ): Promise<ExecutionEntity> {
+    return prisma.execution.update({ where: { id }, data });
+  }
+
   async findAll(limit = 100): Promise<ExecutionEntity[]> {
     return prisma.execution.findMany({
       orderBy: { timestamp: "desc" },

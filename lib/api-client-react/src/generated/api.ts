@@ -24,6 +24,7 @@ import type {
   Agent,
   AgentStatusInput,
   ApiError,
+  ApprovalDecisionInput,
   AuditEvent,
   DashboardSummary,
   Execution,
@@ -675,6 +676,152 @@ export function useGetExecution<TData = Awaited<ReturnType<typeof getExecution>>
 
 
 
+
+export const getApproveExecutionUrl = (id: number,) => {
+
+
+
+
+  return `/api/executions/${id}/approve`
+}
+
+/**
+ * Approves an execution currently in PENDING_APPROVAL, transitioning it to COMPLETED and writing an audit event with the acting approver, reason and correlation id. Requires the executions:approve permission.
+ * @summary Approve an execution held for review
+ */
+export const approveExecution = async (id: number,
+    approvalDecisionInput?: ApprovalDecisionInput, options?: RequestInit): Promise<Execution> => {
+
+  return customFetch<Execution>(getApproveExecutionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(approvalDecisionInput)
+  }
+);}
+
+
+
+
+
+export const getApproveExecutionMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approveExecution>>, TError,{id: number;data?: BodyType<ApprovalDecisionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof approveExecution>>, TError,{id: number;data?: BodyType<ApprovalDecisionInput>}, TContext> => {
+
+const mutationKey = ['approveExecution'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof approveExecution>>, {id: number;data?: BodyType<ApprovalDecisionInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  approveExecution(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type ApproveExecutionMutationResult = NonNullable<Awaited<ReturnType<typeof approveExecution>>>
+    export type ApproveExecutionMutationBody = BodyType<ApprovalDecisionInput> | undefined
+    export type ApproveExecutionMutationError = ErrorType<ApiError>
+
+    /**
+ * @summary Approve an execution held for review
+ */
+export const useApproveExecution = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof approveExecution>>, TError,{id: number;data?: BodyType<ApprovalDecisionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof approveExecution>>,
+        TError,
+        {id: number;data?: BodyType<ApprovalDecisionInput>},
+        TContext
+      > => {
+      return useMutation(getApproveExecutionMutationOptions(options));
+    }
+
+export const getRejectExecutionUrl = (id: number,) => {
+
+
+
+
+  return `/api/executions/${id}/reject`
+}
+
+/**
+ * Rejects an execution currently in PENDING_APPROVAL, transitioning it to BLOCKED and writing an audit event with the acting approver, reason and correlation id. Requires the executions:approve permission.
+ * @summary Reject an execution held for review
+ */
+export const rejectExecution = async (id: number,
+    approvalDecisionInput?: ApprovalDecisionInput, options?: RequestInit): Promise<Execution> => {
+
+  return customFetch<Execution>(getRejectExecutionUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(approvalDecisionInput)
+  }
+);}
+
+
+
+
+
+export const getRejectExecutionMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rejectExecution>>, TError,{id: number;data?: BodyType<ApprovalDecisionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof rejectExecution>>, TError,{id: number;data?: BodyType<ApprovalDecisionInput>}, TContext> => {
+
+const mutationKey = ['rejectExecution'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof rejectExecution>>, {id: number;data?: BodyType<ApprovalDecisionInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  rejectExecution(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type RejectExecutionMutationResult = NonNullable<Awaited<ReturnType<typeof rejectExecution>>>
+    export type RejectExecutionMutationBody = BodyType<ApprovalDecisionInput> | undefined
+    export type RejectExecutionMutationError = ErrorType<ApiError>
+
+    /**
+ * @summary Reject an execution held for review
+ */
+export const useRejectExecution = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof rejectExecution>>, TError,{id: number;data?: BodyType<ApprovalDecisionInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof rejectExecution>>,
+        TError,
+        {id: number;data?: BodyType<ApprovalDecisionInput>},
+        TContext
+      > => {
+      return useMutation(getRejectExecutionMutationOptions(options));
+    }
 
 export const getListPoliciesUrl = () => {
 
