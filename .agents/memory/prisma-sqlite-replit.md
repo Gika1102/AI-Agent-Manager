@@ -33,6 +33,15 @@ tooling — direct `.replit` edits are blocked.
 `@prisma/client` is (already) in `build.mjs` externals. Therefore `prisma generate` must
 run **before** esbuild — wire it into `build`, `typecheck`, and `db:setup`.
 
+## Throwaway test DB: no --force-reset
+For a fresh temp SQLite file, provision it with plain `prisma db push --skip-generate`
+(create the file, push schema, run the seed via `tsx prisma/seed.ts` with `DATABASE_URL`
+pointing at the temp file). Set `process.env.DATABASE_URL` BEFORE dynamically importing
+any app module, since `src/config` reads it once at import time.
+**Why:** `prisma db push --force-reset` (and other Prisma Migrate destructive ops) trip
+Replit's dangerous-action guard and abort unless `PRISMA_USER_CONSENT_FOR_DANGEROUS_AI_ACTION`
+is set — which needs explicit user consent. A brand-new empty file never needs a reset.
+
 ## Seed on deploy
 Autoscale build and run share a filesystem image, so point the artifact's
 production build at a script that runs `db:setup` (generate + push + seed) so the deployed

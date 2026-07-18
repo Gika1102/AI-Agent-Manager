@@ -12,6 +12,7 @@
     "build": "prisma generate && node ./build.mjs",
     "build:prod": "pnpm run db:setup && node ./build.mjs",
     "start": "node --enable-source-maps ./dist/index.mjs",
+    "test": "prisma generate && node --import tsx --test \"tests/**/*.test.ts\"",
     "typecheck": "prisma generate && tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
