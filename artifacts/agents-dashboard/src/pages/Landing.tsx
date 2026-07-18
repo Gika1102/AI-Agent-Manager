@@ -88,9 +88,8 @@ export function Landing() {
               <span className="text-primary">controle total</span>.
             </h1>
             <p className="mt-8 text-lg text-muted-foreground max-w-2xl leading-relaxed">
-              Inventário, políticas de execução e auditoria —
-              tudo em um painel único para operar agentes autônomos com
-              segurança corporativa.
+              Inventário, políticas de execução e auditoria — tudo em um painel
+              único para operar agentes autônomos com segurança corporativa.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <Link
@@ -98,7 +97,9 @@ export function Landing() {
                 className="bg-primary text-primary-foreground font-bold px-8 py-4 rounded-lg text-sm uppercase tracking-wider flex items-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all"
               >
                 Acessar o Painel
-                <span className="material-symbols-outlined text-[20px]">login</span>
+                <span className="material-symbols-outlined text-[20px]">
+                  login
+                </span>
               </Link>
               <a
                 href="#recursos"
@@ -111,13 +112,18 @@ export function Landing() {
             {/* Stats strip */}
             <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-px w-full max-w-3xl bg-border/30 border border-border/30 rounded-lg overflow-hidden">
               {[
-                ["100%", "das execuções avaliadas"],
-                ["< 1s", "decisão de política"],
-                ["24/7", "monitoramento contínuo"],
-                ["0", "execuções sem registro"],
+                ["80%", "Menos tempo investigando ações de agentes"],
+                [
+                  "100%",
+                  "De visibilidade sobre ferramentas, custos e decisões",
+                ],
+                ["1 painel", "Para governar todos os agentes da empresa"],
+                ["24/7", "Monitoramento contínuo dos agentes"],
               ].map(([value, label]) => (
                 <div key={label} className="bg-card p-6">
-                  <p className="font-mono text-2xl font-semibold text-primary">{value}</p>
+                  <p className="font-mono text-2xl font-semibold text-primary">
+                    {value}
+                  </p>
                   <p className="text-xs text-muted-foreground mt-1">{label}</p>
                 </div>
               ))}
@@ -126,7 +132,10 @@ export function Landing() {
         </section>
 
         {/* Features */}
-        <section id="recursos" className="border-t border-border/30 bg-[#0a1122]">
+        <section
+          id="recursos"
+          className="border-t border-border/30 bg-[#0a1122]"
+        >
           <div className="max-w-[1440px] mx-auto px-4 md:px-12 py-24">
             <div className="mb-14">
               <p className="text-xs font-mono uppercase tracking-[0.3em] text-primary mb-4">
@@ -145,7 +154,9 @@ export function Landing() {
                   <span className="material-symbols-outlined text-primary text-3xl mb-5">
                     {f.icon}
                   </span>
-                  <h3 className="font-display text-lg font-semibold mb-2">{f.title}</h3>
+                  <h3 className="font-display text-lg font-semibold mb-2">
+                    {f.title}
+                  </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
                     {f.description}
                   </p>
@@ -179,7 +190,9 @@ export function Landing() {
               className="mt-10 bg-primary text-primary-foreground font-bold px-10 py-5 rounded-lg text-sm uppercase tracking-wider flex items-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all"
             >
               Iniciar Sessão
-              <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+              <span className="material-symbols-outlined text-[20px]">
+                arrow_forward
+              </span>
             </Link>
           </div>
         </section>
