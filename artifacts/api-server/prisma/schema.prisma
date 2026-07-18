@@ -1,0 +1,94 @@
+// AgentGuard — Governance backend data model.
+// SQLite via Prisma. Enum-like fields are stored as strings and validated in
+// the application layer (SQLite has no native enum support); array fields
+// (authorizedTools, dependencies) are stored as JSON-encoded strings and are
+// (de)serialized inside the repository layer.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Agent {
+  id              Int      @id @default(autoincrement())
+  name            String
+  owner           String
+  description     String   @default("")
+  model           String
+  version         String   @default("1.0.0")
+  riskLevel       String   @default("LOW") // RiskLevel: LOW | MEDIUM | HIGH
+  status          String   @default("ACTIVE") // AgentStatus: ACTIVE | SUSPENDED | KILLED
+  authorizedTools String   @default("[]") // JSON string[]
+  environment     String   @default("production")
+  dependencies    String   @default("[]") // JSON string[]
+  businessArea    String   @default("General")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  executions Execution[]
+
+  @@map("agents")
+}
+
+model Execution {
+  id              Int      @id @default(autoincrement())
+  agentId         Int
+  input           String
+  action          String
+  tool            String
+  estimatedCost   Float    @default(0)
+  duration        Int      @default(0) // ms
+  latency         Int      @default(0) // ms
+  decision        String // Decision: ALLOWED | BLOCKED | APPROVAL_REQUIRED
+  reason          String
+  triggeredPolicy String?
+  status          String // ExecutionStatus: COMPLETED | BLOCKED | PENDING_APPROVAL
+  traceId         String
+  spanId          String
+  timestamp       DateTime @default(now())
+
+  agent Agent @relation(fields: [agentId], references: [id], onDelete: Cascade)
+
+  @@index([agentId])
+  @@map("executions")
+}
+
+model Policy {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String
+  type        String // PolicyType
+  enabled     Boolean  @default(true)
+  severity    String // PolicySeverity: LOW | MEDIUM | HIGH | CRITICAL
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("policies")
+}
+
+model AuditEvent {
+  id            Int      @id @default(autoincrement())
+  timestamp     DateTime @default(now())
+  actor         String
+  target        String
+  action        String
+  reason        String
+  correlationId String
+
+  @@index([timestamp])
+  @@map("audit_events")
+}
+
+model User {
+  id        String   @id
+  name      String
+  email     String   @unique
+  role      String // Role: ADMINISTRATOR | SECURITY_ANALYST | BUSINESS_OWNER | OPERATOR | VIEWER
+  createdAt DateTime @default(now())
+
+  @@map("users")
+}

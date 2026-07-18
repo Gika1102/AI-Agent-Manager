@@ -1,0 +1,87 @@
+/**
+ * Centralized domain enums. SQLite has no native enums, so these are the single
+ * source of truth for the string values persisted by Prisma and validated by Zod.
+ */
+
+export enum Decision {
+  ALLOWED = "ALLOWED",
+  BLOCKED = "BLOCKED",
+  APPROVAL_REQUIRED = "APPROVAL_REQUIRED",
+}
+
+export enum ExecutionStatus {
+  COMPLETED = "COMPLETED",
+  BLOCKED = "BLOCKED",
+  PENDING_APPROVAL = "PENDING_APPROVAL",
+}
+
+export enum RiskLevel {
+  LOW = "LOW",
+  MEDIUM = "MEDIUM",
+  HIGH = "HIGH",
+}
+
+export enum AgentStatus {
+  ACTIVE = "ACTIVE",
+  SUSPENDED = "SUSPENDED",
+  KILLED = "KILLED",
+}
+
+export enum PolicyType {
+  SENSITIVE_DATA = "SENSITIVE_DATA",
+  COST = "COST",
+  AUTHORIZED_TOOLS = "AUTHORIZED_TOOLS",
+}
+
+export enum PolicySeverity {
+  LOW = "LOW",
+  MEDIUM = "MEDIUM",
+  HIGH = "HIGH",
+  CRITICAL = "CRITICAL",
+}
+
+export enum Role {
+  ADMINISTRATOR = "ADMINISTRATOR",
+  SECURITY_ANALYST = "SECURITY_ANALYST",
+  BUSINESS_OWNER = "BUSINESS_OWNER",
+  OPERATOR = "OPERATOR",
+  VIEWER = "VIEWER",
+}
+
+export enum Permission {
+  AGENTS_READ = "agents:read",
+  AGENTS_WRITE = "agents:write",
+  EXECUTIONS_READ = "executions:read",
+  EXECUTIONS_CREATE = "executions:create",
+  POLICIES_READ = "policies:read",
+  POLICIES_WRITE = "policies:write",
+  AUDIT_READ = "audit:read",
+  DASHBOARD_READ = "dashboard:read",
+  ROLES_WRITE = "roles:write",
+}
+
+export enum AuditAction {
+  EXECUTION_ALLOWED = "EXECUTION_ALLOWED",
+  EXECUTION_BLOCKED = "EXECUTION_BLOCKED",
+  EXECUTION_APPROVAL_REQUIRED = "EXECUTION_APPROVAL_REQUIRED",
+  AGENT_CREATED = "AGENT_CREATED",
+  AGENT_UPDATED = "AGENT_UPDATED",
+  POLICY_CREATED = "POLICY_CREATED",
+  POLICY_UPDATED = "POLICY_UPDATED",
+  ROLE_CHANGED = "ROLE_CHANGED",
+  ACCESS_DENIED = "ACCESS_DENIED",
+}
+
+/** Maps a policy decision to the persisted execution status. */
+export const DECISION_TO_STATUS: Record<Decision, ExecutionStatus> = {
+  [Decision.ALLOWED]: ExecutionStatus.COMPLETED,
+  [Decision.BLOCKED]: ExecutionStatus.BLOCKED,
+  [Decision.APPROVAL_REQUIRED]: ExecutionStatus.PENDING_APPROVAL,
+};
+
+/** Maps a policy decision to the audit action recorded for it. */
+export const DECISION_TO_AUDIT_ACTION: Record<Decision, AuditAction> = {
+  [Decision.ALLOWED]: AuditAction.EXECUTION_ALLOWED,
+  [Decision.BLOCKED]: AuditAction.EXECUTION_BLOCKED,
+  [Decision.APPROVAL_REQUIRED]: AuditAction.EXECUTION_APPROVAL_REQUIRED,
+};

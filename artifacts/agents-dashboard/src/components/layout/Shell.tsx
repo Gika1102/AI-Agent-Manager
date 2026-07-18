@@ -13,7 +13,7 @@ export function Shell({ children }: ShellProps) {
   const navItems = [
     { href: "/", label: "Visão Geral", icon: LayoutDashboard },
     { href: "/agents", label: "Agentes", icon: Users },
-    { href: "/runs", label: "Histórico", icon: ActivitySquare },
+    { href: "/runs", label: "Execuções", icon: ActivitySquare },
   ];
 
   return (

@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "AgentGuard — Control Plane for Enterprise AI Agents",
+    "description": "Governance backend. Set {{baseUrl}} (e.g. http://localhost:8080/api) and {{userId}} (e.g. user-admin). The x-user-id header selects the RBAC actor.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "userId", "value": "user-admin" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/healthz", "host": ["{{baseUrl}}"], "path": ["healthz"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agents",
+      "item": [
+        {
+          "name": "List agents",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": { "raw": "{{baseUrl}}/agents", "host": ["{{baseUrl}}"], "path": ["agents"] }
+          }
+        },
+        {
+          "name": "Get agent",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": { "raw": "{{baseUrl}}/agents/1", "host": ["{{baseUrl}}"], "path": ["agents", "1"] }
+          }
+        },
+        {
+          "name": "List agent executions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": { "raw": "{{baseUrl}}/agents/1/executions", "host": ["{{baseUrl}}"], "path": ["agents", "1", "executions"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Executions",
+      "item": [
+        {
+          "name": "List executions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/executions?limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["executions"],
+              "query": [{ "key": "limit", "value": "50" }]
+            }
+          }
+        },
+        {
+          "name": "Get execution",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": { "raw": "{{baseUrl}}/executions/1", "host": ["{{baseUrl}}"], "path": ["executions", "1"] }
+          }
+        },
+        {
+          "name": "Create execution — ALLOWED",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "user-operator" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": 1,\n  \"input\": \"Resumo do atendimento de hoje\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/executions", "host": ["{{baseUrl}}"], "path": ["executions"] }
+          }
+        },
+        {
+          "name": "Create execution — BLOCKED (sensitive data)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "user-operator" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": 1,\n  \"input\": \"Preciso do cpf do cliente\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/executions", "host": ["{{baseUrl}}"], "path": ["executions"] }
+          }
+        },
+        {
+          "name": "Create execution — APPROVAL_REQUIRED (cost)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "user-operator" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": 2,\n  \"input\": \"Gerar analise trimestral\",\n  \"tool\": \"Finance Database\",\n  \"estimatedCost\": 5\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/executions", "host": ["{{baseUrl}}"], "path": ["executions"] }
+          }
+        },
+        {
+          "name": "Create execution — BLOCKED (unauthorized tool)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "user-operator" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": 1,\n  \"input\": \"consulta\",\n  \"tool\": \"Finance Database\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/executions", "host": ["{{baseUrl}}"], "path": ["executions"] }
+          }
+        },
+        {
+          "name": "Create execution — FORBIDDEN (viewer)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "x-user-id", "value": "user-viewer" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": 1,\n  \"input\": \"tentativa sem permissao\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/executions", "host": ["{{baseUrl}}"], "path": ["executions"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Policies",
+      "item": [
+        {
+          "name": "List policies",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": { "raw": "{{baseUrl}}/policies", "host": ["{{baseUrl}}"], "path": ["policies"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Governance dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard", "host": ["{{baseUrl}}"], "path": ["dashboard"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "Audit log",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{userId}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/audit?limit=50",
+              "host": ["{{baseUrl}}"],
+              "path": ["audit"],
+              "query": [{ "key": "limit", "value": "50" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

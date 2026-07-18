@@ -1,0 +1,1 @@
+- [Prisma + SQLite on Replit](prisma-sqlite-replit.md) — install-script allowlist, file: URL resolution, stray DATABASE_URL guard, esbuild externalization, deploy seeding.
