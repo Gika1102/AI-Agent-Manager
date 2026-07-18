@@ -58,6 +58,7 @@ export enum Permission {
   AUDIT_READ = "audit:read",
   DASHBOARD_READ = "dashboard:read",
   ROLES_WRITE = "roles:write",
+  AGENTS_CONTROL = "agents:control",
 }
 
 export enum AuditAction {
@@ -66,6 +67,7 @@ export enum AuditAction {
   EXECUTION_APPROVAL_REQUIRED = "EXECUTION_APPROVAL_REQUIRED",
   AGENT_CREATED = "AGENT_CREATED",
   AGENT_UPDATED = "AGENT_UPDATED",
+  AGENT_STATUS_CHANGED = "AGENT_STATUS_CHANGED",
   POLICY_CREATED = "POLICY_CREATED",
   POLICY_UPDATED = "POLICY_UPDATED",
   ROLE_CHANGED = "ROLE_CHANGED",

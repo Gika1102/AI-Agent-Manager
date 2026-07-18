@@ -102,6 +102,7 @@ export interface IAgentExecutionProvider {
 export interface IAgentRepository {
   findAll(): Promise<AgentEntity[]>;
   findById(id: number): Promise<AgentEntity | null>;
+  updateStatus(id: number, status: AgentStatus): Promise<AgentEntity>;
 }
 
 export interface IExecutionRepository {

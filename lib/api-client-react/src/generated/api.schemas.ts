@@ -53,6 +53,20 @@ export interface Agent {
   updatedAt: string;
 }
 
+export type AgentStatusInputStatus = typeof AgentStatusInputStatus[keyof typeof AgentStatusInputStatus];
+
+
+export const AgentStatusInputStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  KILLED: 'KILLED',
+} as const;
+
+export interface AgentStatusInput {
+  status: AgentStatusInputStatus;
+  reason?: string;
+}
+
 export type ExecutionDecision = typeof ExecutionDecision[keyof typeof ExecutionDecision];
 
 

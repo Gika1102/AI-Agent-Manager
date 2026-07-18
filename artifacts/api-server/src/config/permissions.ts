@@ -17,6 +17,7 @@ export const PERMISSION_MATRIX: PermissionMatrix = {
     Permission.AUDIT_READ,
     Permission.DASHBOARD_READ,
     Permission.ROLES_WRITE,
+    Permission.AGENTS_CONTROL,
   ],
   [Role.SECURITY_ANALYST]: [
     Permission.AGENTS_READ,
@@ -26,6 +27,7 @@ export const PERMISSION_MATRIX: PermissionMatrix = {
     Permission.POLICIES_WRITE,
     Permission.AUDIT_READ,
     Permission.DASHBOARD_READ,
+    Permission.AGENTS_CONTROL,
   ],
   [Role.BUSINESS_OWNER]: [
     Permission.AGENTS_READ,

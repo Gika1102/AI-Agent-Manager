@@ -1,5 +1,6 @@
 import type { Agent as PrismaAgent } from "@prisma/client";
 import { prisma } from "../lib/prisma";
+import type { AgentStatus } from "../enums";
 import type { AgentEntity, IAgentRepository } from "../types";
 
 function parseJsonArray(value: string): string[] {
@@ -29,6 +30,11 @@ class AgentRepository implements IAgentRepository {
   async findById(id: number): Promise<AgentEntity | null> {
     const row = await prisma.agent.findUnique({ where: { id } });
     return row ? toAgentEntity(row) : null;
+  }
+
+  async updateStatus(id: number, status: AgentStatus): Promise<AgentEntity> {
+    const row = await prisma.agent.update({ where: { id }, data: { status } });
+    return toAgentEntity(row);
   }
 }
 

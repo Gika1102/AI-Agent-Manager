@@ -68,6 +68,37 @@ export const GetAgentResponse = zod.object({
 
 
 /**
+ * Governed control to suspend, kill, or reactivate an agent during an incident. Requires the agents:control permission and writes an audit event. Suspended or killed agents fail closed at execution time.
+ * @summary Change an agent's runtime status (kill-switch / suspension)
+ */
+export const UpdateAgentStatusParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const UpdateAgentStatusBody = zod.object({
+  "status": zod.enum(['ACTIVE', 'SUSPENDED', 'KILLED']),
+  "reason": zod.string().optional()
+})
+
+export const UpdateAgentStatusResponse = zod.object({
+  "id": zod.number(),
+  "name": zod.string(),
+  "owner": zod.string(),
+  "description": zod.string(),
+  "model": zod.string(),
+  "version": zod.string(),
+  "riskLevel": zod.enum(['LOW', 'MEDIUM', 'HIGH']),
+  "status": zod.enum(['ACTIVE', 'SUSPENDED', 'KILLED']),
+  "authorizedTools": zod.array(zod.string()),
+  "environment": zod.string(),
+  "dependencies": zod.array(zod.string()),
+  "businessArea": zod.string(),
+  "createdAt": zod.string(),
+  "updatedAt": zod.string()
+})
+
+
+/**
  * @summary List executions for a specific agent
  */
 export const ListAgentExecutionsParams = zod.object({

@@ -76,6 +76,52 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ApiError"
+  /agents/{id}/status:
+    patch:
+      operationId: updateAgentStatus
+      tags: [agents]
+      summary: Change an agent's runtime status (kill-switch / suspension)
+      description: >
+        Governed control to suspend, kill, or reactivate an agent during an
+        incident. Requires the agents:control permission and writes an audit
+        event. Suspended or killed agents fail closed at execution time.
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AgentStatusInput"
+      responses:
+        "200":
+          description: The updated agent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Agent"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "403":
+          description: Forbidden (missing permission)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Agent not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
   /agents/{id}/executions:
     get:
       operationId: listAgentExecutions
@@ -301,6 +347,15 @@ components:
         createdAt:
           type: string
         updatedAt:
+          type: string
+    AgentStatusInput:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [ACTIVE, SUSPENDED, KILLED]
+        reason:
           type: string
     Execution:
       type: object

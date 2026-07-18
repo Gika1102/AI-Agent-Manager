@@ -7,7 +7,9 @@ import {
   useListAgentExecutions,
   getListAgentExecutionsQueryKey,
   useCreateExecution,
+  useUpdateAgentStatus,
   getGetDashboardQueryKey,
+  AgentStatusInputStatus,
 } from "@workspace/api-client-react";
 import { formatDateTime, formatDuration } from "@/lib/utils";
 import {
@@ -29,7 +31,16 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ArrowLeft, Terminal, ServerCrash, ActivitySquare } from "lucide-react";
+import {
+  ArrowLeft,
+  Terminal,
+  ServerCrash,
+  ActivitySquare,
+  ShieldAlert,
+  Play,
+  PauseOctagon,
+  Power,
+} from "lucide-react";
 import { toast } from "sonner";
 import { DecisionBadge } from "@/components/DecisionBadge";
 
@@ -47,8 +58,27 @@ export function AgentDetail() {
   });
 
   const createExecution = useCreateExecution();
+  const updateStatus = useUpdateAgentStatus();
   const [input, setInput] = useState("Gerar relatório de resumo mensal");
   const [tool, setTool] = useState("");
+
+  const handleStatusChange = (status: AgentStatusInputStatus) => {
+    if (!agent) return;
+    updateStatus.mutate(
+      { id, data: { status } },
+      {
+        onSuccess: (result) => {
+          queryClient.invalidateQueries({ queryKey: getGetAgentQueryKey(id) });
+          queryClient.invalidateQueries({ queryKey: getGetDashboardQueryKey() });
+          toast.success(`Status atualizado para ${result.status}.`);
+        },
+        onError: (err) => {
+          const e = err as { response?: { data?: { message?: string } } };
+          toast.error(e?.response?.data?.message || "Falha ao alterar status.");
+        },
+      },
+    );
+  };
 
   const handleSimulate = () => {
     if (!agent) return;
@@ -180,6 +210,47 @@ export function AgentDetail() {
                 <Terminal size={14} />
                 {createExecution.isPending ? "Executando..." : "Executar via Policy Engine"}
               </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm flex items-center gap-2">
+                <ShieldAlert className="h-4 w-4 text-destructive" />
+                Controle de Governança
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-xs text-muted-foreground">
+                Suspenda ou acione o kill-switch durante um incidente. Agentes
+                suspensos ou desativados não executam.
+              </p>
+              <div className="flex flex-col gap-2">
+                <Button
+                  variant="outline"
+                  onClick={() => handleStatusChange(AgentStatusInputStatus.ACTIVE)}
+                  disabled={updateStatus.isPending || agent.status === "ACTIVE"}
+                  className="w-full gap-2"
+                >
+                  <Play size={14} /> Reativar
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => handleStatusChange(AgentStatusInputStatus.SUSPENDED)}
+                  disabled={updateStatus.isPending || agent.status === "SUSPENDED"}
+                  className="w-full gap-2"
+                >
+                  <PauseOctagon size={14} /> Suspender
+                </Button>
+                <Button
+                  variant="destructive"
+                  onClick={() => handleStatusChange(AgentStatusInputStatus.KILLED)}
+                  disabled={updateStatus.isPending || agent.status === "KILLED"}
+                  className="w-full gap-2"
+                >
+                  <Power size={14} /> Kill-Switch
+                </Button>
+              </div>
             </CardContent>
           </Card>
         </div>

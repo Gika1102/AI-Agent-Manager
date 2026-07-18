@@ -1,5 +1,10 @@
 import { Router } from "express";
-import { GetAgentParams, ListAgentExecutionsParams } from "@workspace/api-zod";
+import {
+  GetAgentParams,
+  ListAgentExecutionsParams,
+  UpdateAgentStatusParams,
+  UpdateAgentStatusBody,
+} from "@workspace/api-zod";
 import { agentController } from "../controllers/agent.controller";
 import { validate } from "../middleware/validate";
 import { requirePermission } from "../middleware/rbac";
@@ -19,6 +24,13 @@ router.get(
   requirePermission(Permission.AGENTS_READ),
   validate({ params: GetAgentParams }),
   asyncHandler(agentController.getById),
+);
+
+router.patch(
+  "/:id/status",
+  requirePermission(Permission.AGENTS_CONTROL),
+  validate({ params: UpdateAgentStatusParams, body: UpdateAgentStatusBody }),
+  asyncHandler(agentController.updateStatus),
 );
 
 router.get(

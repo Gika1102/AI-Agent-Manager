@@ -22,6 +22,7 @@ import type {
 
 import type {
   Agent,
+  AgentStatusInput,
   ApiError,
   AuditEvent,
   DashboardSummary,
@@ -291,6 +292,79 @@ export function useGetAgent<TData = Awaited<ReturnType<typeof getAgent>>, TError
 
 
 
+
+export const getUpdateAgentStatusUrl = (id: number,) => {
+
+
+
+
+  return `/api/agents/${id}/status`
+}
+
+/**
+ * Governed control to suspend, kill, or reactivate an agent during an incident. Requires the agents:control permission and writes an audit event. Suspended or killed agents fail closed at execution time.
+ * @summary Change an agent's runtime status (kill-switch / suspension)
+ */
+export const updateAgentStatus = async (id: number,
+    agentStatusInput: AgentStatusInput, options?: RequestInit): Promise<Agent> => {
+
+  return customFetch<Agent>(getUpdateAgentStatusUrl(id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(agentStatusInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateAgentStatusMutationOptions = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAgentStatus>>, TError,{id: number;data: BodyType<AgentStatusInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateAgentStatus>>, TError,{id: number;data: BodyType<AgentStatusInput>}, TContext> => {
+
+const mutationKey = ['updateAgentStatus'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateAgentStatus>>, {id: number;data: BodyType<AgentStatusInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  updateAgentStatus(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateAgentStatusMutationResult = NonNullable<Awaited<ReturnType<typeof updateAgentStatus>>>
+    export type UpdateAgentStatusMutationBody = BodyType<AgentStatusInput>
+    export type UpdateAgentStatusMutationError = ErrorType<ApiError>
+
+    /**
+ * @summary Change an agent's runtime status (kill-switch / suspension)
+ */
+export const useUpdateAgentStatus = <TError = ErrorType<ApiError>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateAgentStatus>>, TError,{id: number;data: BodyType<AgentStatusInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateAgentStatus>>,
+        TError,
+        {id: number;data: BodyType<AgentStatusInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateAgentStatusMutationOptions(options));
+    }
 
 export const getListAgentExecutionsUrl = (id: number,) => {
 
